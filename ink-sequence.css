@@ -312,3 +312,14 @@
 .ink-sequence #tecnicas .technique-track.is-dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
 }
 @media(prefers-reduced-motion:reduce){.ink-sequence #tecnicas .technique-track{scroll-behavior:auto}}
+@media(max-width:760px){
+ html,body.zenith-v2,body.zenith-v2 main,.ink-sequence,.ink-sequence :is(#tinta,#fumaca){overflow:visible}
+ .ink-sequence #tecnicas .technique-track{scroll-snap-type:x mandatory;touch-action:pan-x pan-y pinch-zoom}
+ .ink-sequence #tecnicas .technique-card{flex-basis:100%;scroll-snap-align:start;scroll-snap-stop:always}
+ .ink-sequence #tecnicas .technique-photo{height:clamp(275px,47svh,460px);max-height:none}
+ .ink-sequence #tecnicas .technique-controls div{display:flex;gap:5px}
+ .ink-sequence #tecnicas [data-tech-play],.ink-sequence #tecnicas .technique-controls p{display:none}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ .ink-sequence :is(#tinta,#fumaca) .ink-sequence__viewport{position:sticky;top:0;height:100svh;min-height:100svh;box-sizing:border-box}
+}
