@@ -41,7 +41,17 @@
         if(wantsPlayback()&&retries<3){clearTimeout(retryTimer);retryTimer=setTimeout(playFilm,[500,1500,3000][retries++])}
       });
     }
-    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.12;if(visible)retries=0;playFilm()},{threshold:[0,.12]}).observe(film);
+    new IntersectionObserver(entries=>{
+      const entering=entries[entries.length-1].isIntersecting;
+      if(entering && !visible){
+        retries=0;
+        if(film.error)film.load();
+        if(film.readyState>=1)film.currentTime=0;
+      }
+      visible=entering;
+      playFilm();
+    },{threshold:0}).observe(film.closest('figure'));
+    document.addEventListener('visibilitychange',playFilm);
     for(const event of ['canplay','loadeddata'])film.addEventListener(event,playFilm);
     film.addEventListener('pause',()=>{if(wantsPlayback()){clearTimeout(retryTimer);retryTimer=setTimeout(playFilm,250)}});
     film.addEventListener('stalled',()=>{if(wantsPlayback()){clearTimeout(retryTimer);retryTimer=setTimeout(playFilm,500)}});
