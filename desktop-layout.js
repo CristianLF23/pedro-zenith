@@ -1,6 +1,6 @@
 /* Keep one video and its existing playback observer when the composition changes. */
 (() => {
-  const film = document.querySelector('.hero-film');
+  const film = document.querySelector('.hero-film:not(.portfolio-film)');
   const works = document.querySelector('#obras');
   const heading = works?.querySelector('.chapter-head');
   if (!film || !works || !heading) return;

@@ -31,7 +31,7 @@
       drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft};track.setPointerCapture(e.pointerId);track.classList.add('is-dragging');
     });
     track.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)track.scrollLeft=drag.left+drag.x-e.clientX});
-    function endDrag(){drag=null;track.classList.remove('is-dragging');}
+    function endDrag(){if(!drag)return;const left=track.scrollLeft;drag=null;track.classList.remove('is-dragging');const nearest=cards.reduce((n,c,i)=>Math.abs(leftFor(i)-left)<Math.abs(leftFor(n)-left)?i:n,0);go(nearest);}
     track.addEventListener('pointerup',endDrag);track.addEventListener('pointercancel',endDrag);track.addEventListener('lostpointercapture',endDrag);
     track.addEventListener('scroll',()=>{
       if(raf)return;raf=requestAnimationFrame(()=>{raf=0;

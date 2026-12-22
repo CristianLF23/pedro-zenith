@@ -18,16 +18,17 @@
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-active');window.zenithIntroFailSafe=setTimeout(()=>document.documentElement.classList.remove('intro-active'),6000)}</script>
 <link rel="stylesheet" href="content-upgrade.css?v=16">
 <link rel="stylesheet" href="flow-upgrade.css?v=22">
-<link rel="stylesheet" href="desktop-layout.css?v=24"></head>
+<link rel="stylesheet" href="desktop-layout.css?v=24"><link rel="stylesheet" href="ink-sequence.css?v=flow8">
+</head>
 <body class="zenith-v2">
   <div class="site-intro" role="status" aria-label="Carregando Pedro Zenith"><img class="intro-ink" src="assets/inscricao.png" alt="" aria-hidden="true" width="724" height="2172" fetchpriority="high"></div>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
     <a class="wordmark" href="#inicio" aria-label="Pedro Zenith, início"><span>Pedro</span> Zenith</a>
-    <nav class="desktop-nav" aria-label="Navegação principal"><a href="#obras">Tatuagens</a><a href="#tecnicas">Técnicas</a><a href="#gesto">Como funciona</a><a href="#estudos">Artes disponíveis</a><a href="#artista">Sobre Pedro</a><a href="#contato">Contato</a></nav>
+    <nav class="desktop-nav" aria-label="Navegação principal"><a href="#obras">Tatuagens</a><a href="#tecnicas">Técnicas</a><a href="#gesto">Como funciona</a><a href="#artista">Sobre Pedro</a><a href="#contato">Contato</a></nav>
 
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"><span>Menu</span><i aria-hidden="true"></i></button>
-    <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação móvel" hidden><a href="#obras">Tatuagens</a><a href="#tecnicas">Técnicas</a><a href="#gesto">Como funciona</a><a href="#estudos">Artes disponíveis</a><a href="#artista">Sobre Pedro</a><a href="#contato">Contato</a><div class="menu-complement"><a href="#cuidados" data-care-open>Cuidados com a tatuagem</a><a href="#workshop">Workshop para tatuadores</a></div></nav>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação móvel" hidden><a href="#obras">Tatuagens</a><a href="#tecnicas">Técnicas</a><a href="#gesto">Como funciona</a><a href="#artista">Sobre Pedro</a><a href="#contato">Contato</a><div class="menu-complement"><a href="#cuidados" data-care-open>Cuidados com a tatuagem</a><a href="#workshop">Workshop para tatuadores</a></div></nav>
   </header>
 
   <main id="conteudo"><div class="site-ink" aria-hidden="true"><div class="site-ink-reveal"><div class="site-ink-pattern"></div></div></div>
@@ -56,24 +57,43 @@
       </div>
       <div class="hero-foot"><span>Pedro Zenith</span><span>8 anos tatuando · Brasília, DF</span><a href="#obras">Role para descobrir</a></div>
     </section>
-    <figure class="hero-film" aria-label="Vídeo de tatuagens de Pedro Zenith">
+    <div class="ink-sequence">
+      <canvas class="ink-sequence__canvas" aria-hidden="true"></canvas>
+      <section id="tinta" class="ink-sequence__chapter ink-sequence__chapter--first" aria-labelledby="ink-first-title">
+        <div class="ink-sequence__viewport">
+          <div class="ink-sequence__copy">
+            <h2 id="ink-first-title">Qual é a sua ideia?</h2>
+            <p>Você pode começar com uma palavra, um desenho ou uma foto de referência. Conte ao Pedro o que chamou sua atenção e onde imagina a tatuagem.</p><p>Se ainda tiver dúvidas sobre o tamanho, uma foto da região ajuda vocês a conversar sobre proporção e encaixe.</p>
+            <a class="flow-link" href="#obras">Ver tatuagens</a>
+          </div>
+          <figure class="ink-sequence__tile" aria-hidden="true"></figure>
+        </div>
+      </section>
+
+
+
+
+    <section id="obras" class="works chapter portfolio-mosaic" aria-labelledby="works-title">
+      <header class="portfolio-title">
+        <h2 id="works-title">Tatuagens</h2>
+      </header>
+      <div class="portfolio-grid"><figure><img src="assets/a13-braco.webp" alt="Composição no braço" loading="lazy"></figure><figure><img src="assets/a14-mao.webp" alt="Preto e vermelho na mão" loading="lazy"></figure><figure><img src="assets/a08-lettering-perna.webp" alt="Dark lettering na panturrilha" loading="lazy"></figure><figure><img src="assets/a16-pescoco.jpeg" alt="Ornamental no pescoço" loading="lazy"></figure>    <figure class="hero-film portfolio-film" aria-label="Vídeo de tatuagens de Pedro Zenith">
       <video muted loop playsinline preload="none" poster="assets/zenith-process-poster.jpg" aria-label="Registro em vídeo de tatuagens de Pedro Zenith" disablepictureinpicture disableremoteplayback>
         <source src="assets/zenith-process.mp4" type="video/mp4">
       </video>
-    </figure>
-
-
-
-    <section id="obras" class="works chapter" aria-labelledby="works-title">
-      <header class="chapter-head">
-
-        <h2 id="works-title" class="inscribe" data-text="Tatuagens">Tatuagens</h2>
-        <p>Conheça tatuagens feitas por Pedro e encontre referências para a sua ideia.</p><figure class="work-detail-window"><div><img src="assets/a09-costas.webp" alt="Detalhe do ornamental nas costas" loading="lazy"></div><figcaption><span>Detalhe do traço</span><button class="zoom" type="button" data-src="assets/a09-costas.webp" data-label="Ornamental nas costas" aria-label="Ampliar Ornamental nas costas"><span>Ampliar</span></button></figcaption></figure>
-      </header>
-
-      <div class="carousel" data-carousel aria-roledescription="carrossel" aria-label="Tatuagens de Pedro Zenith"><div class="carousel-track" id="obras-track" tabindex="0"><figure class="slide" role="group" aria-roledescription="slide" aria-label="1 de 14: Ornamental nas costas"><img src="assets/a09-costas.webp" alt="Ornamental nas costas" loading="eager"><figcaption>Ornamental nas costas</figcaption><button class="zoom" type="button" data-src="assets/a09-costas.webp" data-label="Ornamental nas costas" aria-label="Ampliar Ornamental nas costas"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="2 de 14: Composição no braço"><img src="assets/a13-braco.webp" alt="Composição no braço" loading="lazy"><figcaption>Composição no braço</figcaption><button class="zoom" type="button" data-src="assets/a13-braco.webp" data-label="Composição no braço" aria-label="Ampliar Composição no braço"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="3 de 14: Preto e vermelho na mão"><img src="assets/a14-mao.webp" alt="Preto e vermelho na mão" loading="lazy"><figcaption>Preto e vermelho na mão</figcaption><button class="zoom" type="button" data-src="assets/a14-mao.webp" data-label="Preto e vermelho na mão" aria-label="Ampliar Preto e vermelho na mão"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="4 de 14: Dark lettering na panturrilha"><img src="assets/a08-lettering-perna.webp" alt="Dark lettering na panturrilha" loading="lazy"><figcaption>Dark lettering na panturrilha</figcaption><button class="zoom" type="button" data-src="assets/a08-lettering-perna.webp" data-label="Dark lettering na panturrilha" aria-label="Ampliar Dark lettering na panturrilha"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="5 de 14: Ornamental no pescoço"><img src="assets/a16-pescoco.jpeg" alt="Ornamental no pescoço" loading="lazy"><figcaption>Ornamental no pescoço</figcaption><button class="zoom" type="button" data-src="assets/a16-pescoco.jpeg" data-label="Ornamental no pescoço" aria-label="Ampliar Ornamental no pescoço"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="6 de 14: Traço e espaço negativo"><img src="assets/braco-740.webp" alt="Traço e espaço negativo" loading="lazy"><figcaption>Traço e espaço negativo</figcaption><button class="zoom" type="button" data-src="assets/braco-740.webp" data-label="Traço e espaço negativo" aria-label="Ampliar Traço e espaço negativo"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="7 de 14: Blackout"><img src="assets/blackout-740.webp" alt="Blackout" loading="lazy"><figcaption>Blackout</figcaption><button class="zoom" type="button" data-src="assets/blackout-740.webp" data-label="Blackout" aria-label="Ampliar Blackout"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="8 de 14: Dark lettering"><img src="assets/lettering-740.webp" alt="Dark lettering" loading="lazy"><figcaption>Dark lettering</figcaption><button class="zoom" type="button" data-src="assets/lettering-740.webp" data-label="Dark lettering" aria-label="Ampliar Dark lettering"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="9 de 14: Composição na cabeça e no pescoço"><img src="assets/original-head-profile.svg" alt="Composição na cabeça e no pescoço" loading="lazy"><figcaption>Composição na cabeça e no pescoço</figcaption><button class="zoom" type="button" data-src="assets/original-head-profile.svg" data-label="Composição na cabeça e no pescoço" aria-label="Ampliar Composição na cabeça e no pescoço"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="10 de 14: Composição geométrica na nuca"><img src="assets/original-nape.svg" alt="Composição geométrica na nuca" loading="lazy"><figcaption>Composição geométrica na nuca</figcaption><button class="zoom" type="button" data-src="assets/original-nape.svg" data-label="Composição geométrica na nuca" aria-label="Ampliar Composição geométrica na nuca"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="11 de 14: Ornamental no ombro e no braço"><img src="assets/original-shoulder.svg" alt="Ornamental no ombro e no braço" loading="lazy"><figcaption>Ornamental no ombro e no braço</figcaption><button class="zoom" type="button" data-src="assets/original-shoulder.svg" data-label="Ornamental no ombro e no braço" aria-label="Ampliar Ornamental no ombro e no braço"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="12 de 14: Ornamental no pescoço em perfil"><img src="assets/original-neck-profile.svg" alt="Ornamental no pescoço em perfil" loading="lazy"><figcaption>Ornamental no pescoço em perfil</figcaption><button class="zoom" type="button" data-src="assets/original-neck-profile.svg" data-label="Ornamental no pescoço em perfil" aria-label="Ampliar Ornamental no pescoço em perfil"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="13 de 14: Composição em preto no peito"><img src="assets/original-chest.svg" alt="Composição em preto no peito" loading="lazy"><figcaption>Composição em preto no peito</figcaption><button class="zoom" type="button" data-src="assets/original-chest.svg" data-label="Composição em preto no peito" aria-label="Ampliar Composição em preto no peito"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="14 de 14: Composição geométrica no antebraço"><img src="assets/original-forearm.svg" alt="Composição geométrica no antebraço" loading="lazy"><figcaption>Composição geométrica no antebraço</figcaption><button class="zoom" type="button" data-src="assets/original-forearm.svg" data-label="Composição geométrica no antebraço" aria-label="Ampliar Composição geométrica no antebraço"><span>Ampliar</span><i aria-hidden="true"></i></button></figure></div><div class="carousel-controls"><span class="slide-count" aria-live="off">01 / 14</span><div><button type="button" data-prev aria-controls="obras-track" aria-label="Foto anterior">Anterior</button><button type="button" data-play aria-pressed="false">Pausar</button><button type="button" data-next aria-controls="obras-track" aria-label="Próxima foto">Próxima</button></div></div></div>
+    </figure><figure><img src="assets/braco-740.webp" alt="Traço e espaço negativo" loading="lazy"></figure><figure><img src="assets/blackout-740.webp" alt="Blackout" loading="lazy"></figure><figure><img src="assets/lettering-740.webp" alt="Dark lettering" loading="lazy"></figure><figure><img src="assets/original-head-profile.svg" alt="Composição na cabeça e no pescoço" loading="lazy"></figure></div>
     </section>
 
+    <section id="fumaca" class="ink-sequence__chapter ink-sequence__chapter--middle" aria-labelledby="ink-middle-title">
+        <div class="ink-sequence__viewport">
+          <div class="ink-sequence__copy">
+            <h2 id="ink-middle-title">O traço encontra o corpo.</h2>
+            <p>No braço, uma linha pode contornar o cotovelo. Nas costas, o desenho pode acompanhar o movimento dos ombros.</p><p>Antes da sessão, vale pensar no que você quer destacar e no que prefere deixar livre. Pedro ajuda a escolher a técnica que combina com essa ideia.</p>
+            <a class="flow-link" href="#tecnicas">Conhecer as técnicas</a>
+          </div>
+          <figure class="ink-sequence__tile" aria-hidden="true"></figure>
+        </div>
+      </section>
     <section id="tecnicas" class="techniques chapter" aria-labelledby="techniques-title">
     <span id="freehand" class="anchor-alias" aria-hidden="true"></span>
     <header class="technique-heading"><h2 id="techniques-title">Linguagens<br>e técnicas.</h2><p>Conheça as técnicas e veja qual delas se aproxima da sua ideia. Pedro ajuda a definir o caminho para o seu projeto.</p></header>
@@ -98,40 +118,29 @@
     <a class="action action-dark" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20cuidados%20da%20tatuagem." target="_blank" rel="noopener noreferrer">Tirar uma dúvida com Pedro</a>
     <p class="care-sources">Leitura de apoio: <a href="https://eadv.org/wp-content/uploads/2023/04/EADV-TATTOO-Tattoo-Aftercare.pdf" target="_blank" rel="noopener noreferrer">EADV</a> e <a href="https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions" target="_blank" rel="noopener noreferrer">American Academy of Dermatology</a>.</p></div>
   </div></details></div></section>
-<section id="estudos" class="split-study chapter motion-zone" aria-labelledby="study-title"><img class="split-half split-left" src="assets/glifo-isolado.png" alt="" aria-hidden="true"><img class="split-half split-right" src="assets/glifo-isolado.png" alt="" aria-hidden="true">
-      <div class="mineral-noise" aria-hidden="true"></div>
-      <header class="study-copy">
-
-        <h2 id="study-title" class="inscribe dark" data-text="Artes disponíveis">Artes disponíveis</h2>
-        <p>Escolha uma arte e consulte a disponibilidade e o encaixe com Pedro. Você também pode criar um projeto a partir da sua ideia.</p>
-      </header>
-      <div class="project-options"><a class="flow-link" href="#gesto">Prefiro criar um projeto com Pedro</a></div><div class="available-stage"><div class="carousel" data-carousel data-thumbnails aria-roledescription="carrossel" aria-label="Artes para consultar com Pedro"><div class="carousel-track" id="artes-track" tabindex="0"><figure class="slide" role="group" aria-roledescription="slide" aria-label="1 de 9: Glifo ornamental"><img src="assets/a02-glifo.webp" alt="Glifo ornamental" loading="eager"><figcaption>Glifo ornamental</figcaption><button class="zoom" type="button" data-src="assets/a02-glifo.webp" data-label="Glifo ornamental" aria-label="Ampliar Glifo ornamental"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="2 de 9: Estudo de espinhos"><img src="assets/a07-espinhos.webp" alt="Estudo de espinhos" loading="lazy"><figcaption>Estudo de espinhos</figcaption><button class="zoom" type="button" data-src="assets/a07-espinhos.webp" data-label="Estudo de espinhos" aria-label="Ampliar Estudo de espinhos"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="3 de 9: Estudo de espinhos para o peito"><img src="assets/a01-peitoral.jpeg" alt="Estudo de espinhos para o peito" loading="lazy"><figcaption>Estudo de espinhos para o peito</figcaption><button class="zoom" type="button" data-src="assets/a01-peitoral.jpeg" data-label="Estudo de espinhos para o peito" aria-label="Ampliar Estudo de espinhos para o peito"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="4 de 9: Ornamental com orbe violeta"><img src="assets/a03-orbe-violeta.jpeg" alt="Ornamental com orbe violeta" loading="lazy"><figcaption>Ornamental com orbe violeta</figcaption><button class="zoom" type="button" data-src="assets/a03-orbe-violeta.jpeg" data-label="Ornamental com orbe violeta" aria-label="Ampliar Ornamental com orbe violeta"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="5 de 9: Estudo de espinhos para a garganta"><img src="assets/a05-garganta.jpeg" alt="Estudo de espinhos para a garganta" loading="lazy"><figcaption>Estudo de espinhos para a garganta</figcaption><button class="zoom" type="button" data-src="assets/a05-garganta.jpeg" data-label="Estudo de espinhos para a garganta" aria-label="Ampliar Estudo de espinhos para a garganta"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="6 de 9: Estudo radial para a mão"><img src="assets/a06-mao-radial.jpeg" alt="Estudo radial para a mão" loading="lazy"><figcaption>Estudo radial para a mão</figcaption><button class="zoom" type="button" data-src="assets/a06-mao-radial.jpeg" data-label="Estudo radial para a mão" aria-label="Ampliar Estudo radial para a mão"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="7 de 9: Estudo cyber para o rosto"><img src="assets/a04-rosto-cyber.jpeg" alt="Estudo cyber para o rosto" loading="lazy"><figcaption>Estudo cyber para o rosto</figcaption><button class="zoom" type="button" data-src="assets/a04-rosto-cyber.jpeg" data-label="Estudo cyber para o rosto" aria-label="Ampliar Estudo cyber para o rosto"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="8 de 9: Composição cyber em violeta"><img src="assets/a12-costas-cyber.jpeg" alt="Composição cyber em violeta" loading="lazy"><figcaption>Composição cyber em violeta</figcaption><button class="zoom" type="button" data-src="assets/a12-costas-cyber.jpeg" data-label="Composição cyber em violeta" aria-label="Ampliar Composição cyber em violeta"><span>Ampliar</span><i aria-hidden="true"></i></button></figure><figure class="slide" role="group" aria-roledescription="slide" aria-label="9 de 9: Estudo simétrico para as coxas"><img src="assets/a10-coxas.jpeg" alt="Estudo simétrico para as coxas" loading="lazy"><figcaption>Estudo simétrico para as coxas</figcaption><button class="zoom" type="button" data-src="assets/a10-coxas.jpeg" data-label="Estudo simétrico para as coxas" aria-label="Ampliar Estudo simétrico para as coxas"><span>Ampliar</span><i aria-hidden="true"></i></button></figure></div><div class="carousel-controls"><span class="slide-count" aria-live="off">01 / 09</span><div><button type="button" data-prev aria-controls="artes-track" aria-label="Foto anterior">Anterior</button><button type="button" data-play aria-pressed="false">Pausar</button><button type="button" data-next aria-controls="artes-track" aria-label="Próxima foto">Próxima</button></div></div></div><div class="art-inquiry"><p data-art-selection>Informe a Pedro o nome da arte que gostou.</p><a class="action action-dark" data-art-inquiry href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20consultar%20uma%20arte%20dispon%C3%ADvel." target="_blank" rel="noopener noreferrer">Consultar uma arte no WhatsApp</a><a class="flow-link" href="#gesto">Entender como funciona</a></div></div>
-    </section>
-
-
-
-
-
     <section id="artista" class="artist chapter artist-profile" aria-labelledby="artist-title">
     <div class="artist-profile-layout">
       <figure class="artist-portrait"><img src="assets/pedro-740.webp" alt="Retrato de Pedro Zenith" loading="lazy" width="700" height="845"><figcaption>Pedro Zenith <span>Brasília, DF</span></figcaption></figure>
-      <div class="artist-profile-copy"><h2 id="artist-title">Sobre<br>Pedro</h2><p>Sou Pedro Zenith. Tatuo há 8 anos e atendo em Brasília. Meu trabalho reúne lettering, ornamentação dark e grandes áreas de preto.</p><p>Gosto de construir cada composição a partir do corpo e da intenção de quem vai receber a tatuagem. Também levo meu desenho para roupas, quadros, bandeiras e grafite.</p><blockquote>“Ainda tenho um universo pra aprender.”<cite>Pedro Zenith</cite></blockquote><a class="flow-link" href="https://www.instagram.com/pedro_zenith/" target="_blank" rel="noopener noreferrer">Acompanhar Pedro no Instagram</a></div>
+      <div class="artist-profile-copy"><h2 id="artist-title">Sobre <br>Pedro</h2><p>Sou Pedro Zenith. Tatuo há 8 anos e atendo em Brasília. Meu trabalho reúne lettering, ornamentação dark e grandes áreas de preto.</p><p>Gosto de construir cada composição a partir do corpo e da intenção de quem vai receber a tatuagem. Também levo meu desenho para roupas, quadros, bandeiras e grafite.</p><blockquote>“Ainda tenho um universo pra aprender.”<cite>Pedro Zenith</cite></blockquote><a class="flow-link" href="https://www.instagram.com/pedro_zenith/" target="_blank" rel="noopener noreferrer">Acompanhar Pedro no Instagram</a></div>
       <figure class="artist-session"><img src="assets/a11-pedro-tatuando.webp" alt="Pedro Zenith trabalhando durante uma sessão de tatuagem" loading="lazy"><figcaption>Pedro durante uma sessão</figcaption></figure>
     </div>
   </section>
 
     <section id="workshop" class="workshop chapter workshop-compact" aria-labelledby="workshop-title"><details class="workshop-disclosure"><summary><h2 id="workshop-title">Você é tatuador?</h2><span>Conheça o workshop</span><i aria-hidden="true"></i></summary><div class="workshop-details"><div class="workshop-summary"><p>Para tatuadores e estudantes que querem aprofundar desenho autoral, composição e encaixe no corpo.</p></div><div class="workshop-interest"><a class="action action-light" href="https://docs.google.com/forms/d/e/1FAIpQLScC5alE8wHc1VjwMiI8sYGK13qdyu8z2nv-hOgRc2A6LUnBTg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer"><span>Ver formulário de interesse</span><i aria-hidden="true"></i></a><p>Pedro compartilha as informações do encontro pelo WhatsApp após o registro de interesse.</p></div></div></details></section>
 
-    <section id="contato" class="contact chapter motion-zone" aria-labelledby="contact-title">
+    <section id="contato" class="contact chapter motion-zone ink-sequence__chapter ink-sequence__chapter--end" aria-labelledby="contact-title">
 
-      <div class="contact-copy">
+      <div class="ink-sequence__viewport"><div class="contact-copy ink-sequence__copy">
 
-        <h2 id="contact-title" class="ink-ending" data-text="Sua próxima marca">Sua próxima marca</h2>
-        <p>Envie sua ideia ou o nome da arte que gostou, a região do corpo e o tamanho aproximado. A conversa começa pelo WhatsApp.</p>
+        <h2 id="contact-title" >Sua próxima marca</h2>
+        <p>Envie sua ideia, a região do corpo e o tamanho aproximado. A conversa começa pelo WhatsApp.</p>
         <a class="action action-accent" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer"><span>Chamar Pedro no WhatsApp</span><i aria-hidden="true"></i></a>
         <a class="phone" href="https://wa.me/5561981110353" target="_blank" rel="noopener noreferrer">61 98111 0353</a>
       </div>
+        <figure class="ink-sequence__tile" aria-hidden="true"></figure>
+      </div>
     </section>
+    </div>
   </main>
 
   <a class="whatsapp-persistent" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer" aria-label="Conversar com Pedro no WhatsApp, abre em nova aba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a9 9 0 0 1-13.4 7.8L3 20.5l1.2-4.1a9 9 0 1 1 16.3-4.9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 6.8 1.4 2.8-1.1 1.1c.9 1.9 2.2 3.2 4.2 4.1l1.1-1.2 2.9 1.4c-.3 1.6-1.4 2-2.6 1.7-4.5-1.1-7.5-4.1-8.1-7.4-.2-1.2.4-2.2 2.2-2.5Z" fill="currentColor"/></svg><span><strong>Falar com Pedro</strong><small>WhatsApp</small></span></a>
@@ -143,5 +152,5 @@
     <div class="viewer-stage"><img alt=""></div>
   </dialog>
   <script src="site.js?v=4" defer></script>
-<script src="experience.js?v=24" defer></script><script src="v2-gallery.js?v=3" defer></script><script src="v2.js?v=10" defer></script><script src="content-upgrade.js?v=19" defer></script><script src="flow-upgrade.js?v=21" defer></script><script src="desktop-layout.js?v=24" defer></script></body>
+<script src="experience.js?v=25" defer></script><script src="v2-gallery.js?v=3" defer></script><script src="v2.js?v=10" defer></script><script src="content-upgrade.js?v=20" defer></script><script src="flow-upgrade.js?v=21" defer></script><script src="desktop-layout.js?v=24" defer></script><script src="ink-sequence.js?v=flow8" defer></script></body>
 </html>
