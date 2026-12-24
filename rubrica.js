@@ -20,8 +20,8 @@ vec3 estudio(vec3 d){
 }
 `;
 
-// O desenho sai em duas etapas: as curvas, baratas, na tela toda; o metal, caro, só na
-// caixa da letra. Assim a resolução pode acompanhar a tela do celular.
+// Três etapas: as curvas, baratas, na tela toda; o metal, caro, num quadro próprio com limite de
+// tamanho; e a montagem, que junta sombra, metal e o recorte das palavras na resolução da tela.
 const BASE = `#version 300 es
 precision highp float;
 uniform sampler2D uCampo,uGravura,uCurvas,uTexto;
@@ -133,16 +133,13 @@ const LINHAS = BASE + `void main(){
   cor=saida*uAlfa;
 }`;
 
+const MARGEM = 1.3;
 const METAL = BASE + `void main(){
   vec2 uv=(gl_FragCoord.xy-uCentro)/uEscala;
   float px=1./uEscala;
   vec4 saida=vec4(0.);
   mat3 R=giro(uGiro);
   vec3 o=vec3(0.,0.,4.2)*R,v=normalize(vec3(uv,-4.2))*R;
-  if(uTinta>.01&&length(uv)<1.5){
-    float s=letra(uv+vec2(-.05,.13),uA);if(uPassagem>.001)s=mix(s,letra(uv+vec2(-.05,.13),uB),uPassagem);
-    float a=smoothstep(.2,-.12,s)*.3*uTinta;saida=vec4(0.,0.,0.,a)+saida*(1.-a);
-  }
   float b=dot(o,v),disc=b*b-(dot(o,o)-1.9);
   // antes de percorrer o volume: se o raio passa longe do contorno, não há metal aqui
   float onda=sin(3.14159*uPassagem);
@@ -192,6 +189,25 @@ const METAL = BASE + `void main(){
       c*=.72+.28*smoothstep(-.05,.1,p.z*sign(n.z)+.02);
       c=c*(1.+c*.18)/(1.+c*.62);
       c=pow(c,vec3(.4545*1.06));
+      saida=vec4(c*cobre,cobre);
+    }
+  }
+  cor=saida;
+}`;
+
+const MONTAGEM = BASE + `uniform sampler2D uMetal;
+uniform float uFaixa;
+void main(){
+  vec2 uv=(gl_FragCoord.xy-uCentro)/uEscala;
+  vec4 saida=vec4(0.);
+  if(uTinta>.01&&length(uv)<1.5){
+    float s=letra(uv+vec2(-.05,.13),uA);if(uPassagem>.001)s=mix(s,letra(uv+vec2(-.05,.13),uB),uPassagem);
+    saida=vec4(0.,0.,0.,smoothstep(.2,-.12,s)*.3*uTinta);
+  }
+  if(max(abs(uv.x),abs(uv.y))<${MARGEM.toFixed(2)}){
+    vec4 m=textureLod(uMetal,uv/${(MARGEM * 2).toFixed(2)}*uFaixa+.5,0.);
+    if(m.a>.002){
+      vec3 c=m.rgb/m.a;
       // onde uma palavra passa, ela aparece em tinta, recortada no metal; em volta
       // dela só os pretos do metal clareiam, para o recorte nunca se perder
       float neg=texto(gl_FragCoord.xy,0.),halo=smoothstep(.05,.32,max(neg,max(texto(gl_FragCoord.xy,5.),texto(gl_FragCoord.xy,6.))));
@@ -199,10 +215,9 @@ const METAL = BASE + `void main(){
         float y=clamp(dot(c,vec3(.3,.59,.11)),0.,1.);
         c=mix(mix(c,c+(1.-y)*.5,halo),vec3(.043,.039,.039),neg);
       }
-      saida=vec4(c*cobre,cobre)+saida*(1.-cobre);
+      saida=vec4(c*m.a,m.a)+saida*(1.-m.a);
     }
   }
-  // desfaz o objeto antes de tocar o rodapé da cena
   cor=saida*uAlfa;
 }`;
 
@@ -231,18 +246,18 @@ export async function criarRubrica(canvas) {
     gl.shaderSource(s, fonte); gl.compileShader(s);
     return s;
   };
-  let linhas, metal;
+  let linhas, metal, montagem, quadro, texMetal, ladoAtual = 0;
   function programa(fonte) {
     const prog = gl.createProgram(), v = monta(gl.VERTEX_SHADER, VERT), f = monta(gl.FRAGMENT_SHADER, fonte);
     gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
     return {prog, f, U: new Proxy({}, {get: (o, n) => o[n] ??= gl.getUniformLocation(prog, n)})};
   }
   function preparar() {
-    [linhas, metal] = [LINHAS, METAL].map(programa);
-    for (const {prog, f, U} of [linhas, metal]) {
+    [linhas, metal, montagem] = [LINHAS, METAL, MONTAGEM].map(programa);
+    for (const {prog, f, U} of [linhas, metal, montagem]) {
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(f) || gl.getProgramInfoLog(prog) || 'shader');
       gl.useProgram(prog);
-      gl.uniform1i(U.uCampo, 0); gl.uniform1i(U.uGravura, 1); gl.uniform1i(U.uCurvas, 2); gl.uniform1i(U.uTexto, 3);
+      gl.uniform1i(U.uCampo, 0); gl.uniform1i(U.uGravura, 1); gl.uniform1i(U.uCurvas, 2); gl.uniform1i(U.uTexto, 3); gl.uniform1i(U.uMetal, 4);
     }
     gl.bindVertexArray(gl.createVertexArray());
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
@@ -260,6 +275,13 @@ export async function criarRubrica(canvas) {
     tex(1, gl.R8, gl.RED, gl.UNSIGNED_BYTE, gravura, true);
     tex(2, gl.R16F, gl.RED, gl.FLOAT, curvas, false);
     tex(3, gl.R8, gl.RED, gl.UNSIGNED_BYTE, palavras || {s: new Uint8Array(1), w: 1, h: 1}, true);
+    tex(4, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, {s: null, w: 4, h: 4}, false);
+    texMetal = gl.getParameter(gl.TEXTURE_BINDING_2D);
+    quadro = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, quadro);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texMetal, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    ladoAtual = 0;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
@@ -280,35 +302,63 @@ export async function criarRubrica(canvas) {
       gl.generateMipmap(gl.TEXTURE_2D);
     },
     limpar() { if (!perdido) { gl.disable(gl.SCISSOR_TEST); gl.clear(gl.COLOR_BUFFER_BIT); } },
-    // largura e altura da tela de desenho em pontos da página; só mudam quando a janela muda
-    desenhar(e, qualidade, largura = innerWidth, altura = innerHeight) {
+    // largura e altura da tela de desenho em pontos da página; só mudam quando a janela muda.
+    // lado: maior quadro permitido para o metal, em pixels
+    desenhar(e, qualidade, largura = innerWidth, altura = innerHeight, lado = 2600) {
       if (perdido) return;
       const w = Math.round(largura * qualidade), h = Math.round(altura * qualidade);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      gl.viewport(0, 0, w, h);
-      gl.disable(gl.SCISSOR_TEST);
-      gl.clear(gl.COLOR_BUFFER_BIT);
       const cx = e.x * qualidade, cy = h - e.y * qualidade, s = e.escala * qualidade;
       for (let i = 0; i < 3; i++) {
         const p = e.palavras && e.palavras[i];
         caixas.set(p ? [p.x * qualidade, h - (p.y + p.h) * qualidade, p.w * qualidade, p.h * qualidade] : [0, 0, 0, 0], i * 4);
       }
-      const etapa = ({prog, U}) => {
+      const etapa = ({prog, U}, x, y, escala) => {
         gl.useProgram(prog);
-        gl.uniform2f(U.uCentro, cx, cy); gl.uniform1f(U.uEscala, s); gl.uniform1f(U.uPonto, qualidade);
+        gl.uniform2f(U.uCentro, x, y); gl.uniform1f(U.uEscala, escala); gl.uniform1f(U.uPonto, qualidade);
         gl.uniform3f(U.uGiro, e.rx, e.ry, e.rz); gl.uniform2f(U.uLuz, e.lx, e.ly);
         gl.uniform1f(U.uTempo, e.tempo); gl.uniform1f(U.uPassagem, e.passagem);
         gl.uniform1f(U.uLinhas, e.linhas); gl.uniform1f(U.uTinta, e.tinta); gl.uniform1f(U.uAlfa, e.alfa); gl.uniform1f(U.uFrase, e.frase);
         gl.uniform4fv(U.uPalavra, caixas);
         gl.uniform1i(U.uA, e.a); gl.uniform1i(U.uB, e.b);
+        if (U.uFaixa) gl.uniform1f(U.uFaixa, faixa);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
-      if (e.linhas > .003) etapa(linhas);
-      const r = s * (e.tinta > .01 ? 1.5 : 1.3);
-      if (cy + r < 0 || cy - r > h) return;
+      const r = s * MARGEM, aparece = cy + r > 0 && cy - r < h && cx + r > 0 && cx - r < w;
+      let faixa = 1;
+      if (aparece) {
+        lado = Math.round(lado);
+        if (lado !== ladoAtual) {
+          gl.activeTexture(gl.TEXTURE4);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, lado, lado, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+          ladoAtual = lado;
+        }
+        // letra pequena sai na resolução da tela; a grande é reduzida até caber no quadro
+        const k = Math.min(1, (lado - 4) / (r * 2)), m = lado / 2;
+        faixa = r * 2 * k / lado;
+        const x0 = Math.max(0, Math.floor(m + (Math.max(0, cx - r) - cx) * k) - 2), x1 = Math.min(lado, Math.ceil(m + (Math.min(w, cx + r) - cx) * k) + 2);
+        const y0 = Math.max(0, Math.floor(m + (Math.max(0, cy - r) - cy) * k) - 2), y1 = Math.min(lado, Math.ceil(m + (Math.min(h, cy + r) - cy) * k) + 2);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, quadro);
+        gl.viewport(0, 0, lado, lado);
+        gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.enable(gl.SCISSOR_TEST); gl.scissor(x0, y0, Math.max(0, x1 - x0), Math.max(0, y1 - y0));
+        // o quadro não pode ser lido enquanto é escrito
+        gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, null);
+        etapa(metal, m, m, s * k);
+        gl.bindTexture(gl.TEXTURE_2D, texMetal);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.enable(gl.BLEND);
+      }
+      gl.viewport(0, 0, w, h);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (e.linhas > .003) etapa(linhas, cx, cy, s);
+      if (!aparece) return;
+      const b = s * (e.tinta > .01 ? 1.5 : MARGEM);
       gl.enable(gl.SCISSOR_TEST);
-      gl.scissor(Math.floor(cx - r), Math.floor(cy - r), Math.ceil(r * 2), Math.ceil(r * 2));
-      etapa(metal);
+      gl.scissor(Math.floor(cx - b), Math.floor(cy - b), Math.ceil(b * 2), Math.ceil(b * 2));
+      etapa(montagem, cx, cy, s);
     }
   };
 }

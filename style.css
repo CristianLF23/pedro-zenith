@@ -113,6 +113,7 @@ button.acao-cheia{background:var(--marca)}
 .alvo-z{position:absolute;height:min(94svh,76vw);left:50%;top:50%;translate:-50% -50%}
 .frase{position:absolute!important;z-index:1!important;inset:0;display:flex;flex-direction:column;justify-content:center;font-size:min(15.4vw,24svh);line-height:.8;gap:11.5svh;padding-bottom:7svh}
 .frase span{display:block;white-space:nowrap}
+.js .frase span{will-change:transform}
 html:not(.com-metal) .frase{mix-blend-mode:difference}
 html:not(.com-metal) .alvo-z{filter:brightness(0) invert(.92);background-image:url(assets/letra-z-cheia.webp?v=2)}
 .frase span:nth-child(1){align-self:flex-start;margin-left:4vw}

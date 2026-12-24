@@ -1,5 +1,5 @@
-import {criarRubrica} from './rubrica.js?v=12';
-import {introducao} from './intro.js?v=7';
+import {criarRubrica} from './rubrica.js?v=13';
+import {introducao} from './intro.js?v=8';
 
 const raiz = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
@@ -71,6 +71,20 @@ function medir() {
     for (const l of linhas) { const r = l.n.getBoundingClientRect(); l.r = {x: r.left - l.dx, y: r.top - p.top, h: r.height}; }
   }
 }
+// As palavras do manifesto chegam, param alinhadas para a leitura e depois seguem. Elas perseguem
+// a rolagem com um atraso curto: o gesto do dedo vem aos saltos, o movimento delas não.
+function deslizar(dt) {
+  const h = innerHeight, y = scrollY;
+  for (const l of linhas) {
+    const topo = l.m.topo - y, longe = topo + l.m.alto < -h * .1 || topo > h * 1.1;
+    const d = limite(-topo / Math.max(1, l.m.alto - h), -.6, 1.6) - .5, u = Math.max(0, Math.abs(d) - .12);
+    const alvo = Math.sign(d) * 1.5 * u * u / (u + .1) * l.v * innerWidth / 100;
+    const dx = longe || !dt ? alvo : l.dx + (alvo - l.dx) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(dx - l.dx) < .02) continue;
+    l.dx = dx;
+    l.n.style.transform = `translate3d(${dx.toFixed(2)}px,0,0)`;
+  }
+}
 // posição, na janela, do topo da cena presa
 const presa = (a, y) => limite(y, a.topo, a.topo + a.curso) - y;
 function rolar() {
@@ -83,16 +97,7 @@ function rolar() {
   }
   if (calmo.matches) return;
   if (medida.hero.topo + medida.hero.alto > y) hero.style.setProperty('--p', limite(y / h).toFixed(4));
-  for (const l of linhas) {
-    const topo = l.m.topo - y;
-    if (topo + l.m.alto < -h || topo > h * 2) continue;
-    const p = -topo / Math.max(1, l.m.alto - h);
-    // as palavras chegam, param alinhadas para a leitura e depois seguem
-    const d = p - .5, x = Math.sign(d) * Math.max(0, Math.abs(d) - .2) * 1.5, dx = x * l.v * innerWidth / 100;
-    if (Math.abs(dx - l.dx) < .05) continue;
-    l.dx = dx;
-    l.n.style.transform = `translate3d(${dx.toFixed(2)}px,0,0)`;
-  }
+  if (!deslizar.solto) deslizar(0);
   for (const {n, v, m} of parala) {
     const topo = m.topo - y;
     if (topo + m.alto < -80 || topo > h + 80) continue;
@@ -139,7 +144,7 @@ async function ligarObjeto() {
   const e = {x: innerWidth / 2, y: innerHeight * .8, escala: 90, rx: 0, ry: 0, rz: 0, lx: 0, ly: 0, tempo: 0, a: 0, b: 0, passagem: 0, linhas: 0, tinta: 0, alfa: 1, frase: 1};
   const desvio = {x: 0, y: 0, s: 0};
   const dedo = {x: 0, y: 0};
-  let alvo = null, t0 = performance.now(), velho = scrollY, impulso = 0, visivel = false;
+  let alvo = null, t0 = performance.now(), velho = scrollY, impulso = 0, passo = 0, visivel = false;
   // a resolução acompanha a tela do aparelho; cai só se isso de fato devolver fluidez
   const toque = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
   // no computador, o dobro nas telas comuns e o nativo nas densas, até dez milhões de pixels
@@ -147,11 +152,20 @@ async function ligarObjeto() {
     const dpr = devicePixelRatio || 1;
     return toque ? Math.min(dpr, 2.5) : Math.min(Math.max(2, Math.min(dpr, 2.5)), Math.sqrt(1e7 / (innerWidth * innerHeight)));
   };
-  let teto = maximo(), qualidade = teto, tela0 = {w: innerWidth, h: innerHeight};
-  const ritmo = {base: 34, tempos: [], soma: 0, prova: 0, espera: 0};
+  let teto = maximo(), qualidade = teto, nivel = 0, tela0 = {w: innerWidth, h: innerHeight};
+  const ritmo = {base: 34, tempos: [], soma: 0, prova: 0, espera: 0, suspeita: 0, origem: 0, pausa: 60};
+  // primeiro encolhe só o quadro do metal, que quase não se nota; depois a tela toda
+  const NIVEIS = [[1, 1], [.8, 1], [.64, .9], [.52, .75], [.42, .6], [.34, .5]];
+  let lado = 0;
+  function ajustar(k) {
+    nivel = k;
+    lado = Math.max(360, (toque ? 1100 : 2600) * NIVEIS[k][0]);
+    qualidade = Math.max(Math.min(1.25, teto), teto * NIVEIS[k][1]);
+  }
+  ajustar(0);
   const medirTela = () => {
     const novo = maximo();
-    if (Math.abs(novo - teto) > .01) { qualidade *= novo / teto; teto = novo; }
+    if (Math.abs(novo - teto) > .01) { teto = novo; ajustar(nivel); }
     tela0 = {w: tela.clientWidth || innerWidth, h: tela.clientHeight || innerHeight};
     if (alvo) assentar();
   };
@@ -159,22 +173,25 @@ async function ligarObjeto() {
   function avaliar(real, desenhou) {
     if (real > 1500) return;
     ritmo.tempos.push(real); ritmo.soma += real;
-    if (ritmo.tempos.length < 50 && !(ritmo.soma > 1200 && ritmo.tempos.length > 4)) return;
-    const m = ritmo.tempos.sort((a, b) => a - b)[ritmo.tempos.length >> 1]; ritmo.tempos = []; ritmo.soma = 0;
+    if (ritmo.tempos.length < 40 && !(ritmo.soma > 1200 && ritmo.tempos.length > 4)) return;
+    const t = ritmo.tempos.sort((a, b) => a - b), meio = t[t.length >> 1];
+    const m = t.reduce((s, x) => s + Math.min(x, meio * 4), 0) / t.length;
+    ritmo.tempos = []; ritmo.soma = 0;
     // o passo natural do aparelho: em economia de energia ele já é de 33 ms, e isso não é culpa do desenho
-    ritmo.base = Math.min(ritmo.base, m);
+    ritmo.base = Math.min(ritmo.base, meio);
     if (!desenhou) return;
+    // o quadro típico esconde os perdidos: um atrasado em cada sete já se vê. Duas medidas seguidas
+    // confirmam, para um engasgo isolado não tirar nitidez
+    const perde = t.filter(x => x > Math.max(12, ritmo.base * 1.5)).length > t.length * .14;
+    ritmo.suspeita = perde ? ritmo.suspeita + 1 : 0;
     if (ritmo.prova) {
-      if (m > ritmo.prova * .9) { qualidade = Math.min(teto, qualidade / .8); ritmo.espera = 12; }
-      ritmo.prova = 0;
+      // um passo pode não bastar: desce até ajudar; se nada ajuda, a causa é outra e a nitidez volta
+      if (m < ritmo.prova * .94) ritmo.prova = 0;
+      else if (nivel < NIVEIS.length - 1) ajustar(nivel + 1);
+      else { ajustar(ritmo.origem); ritmo.prova = 0; ritmo.espera = ritmo.pausa; ritmo.pausa *= 3; }
     } else if (ritmo.espera) ritmo.espera--;
-    else if (m > Math.max(12, ritmo.base * 1.5) && qualidade > Math.min(1.25, teto)) { ritmo.prova = m; qualidade = Math.max(Math.min(1.25, teto), qualidade * .8); }
+    else if (ritmo.suspeita > 1 && nivel < NIVEIS.length - 1) { ritmo.prova = m; ritmo.origem = nivel; ajustar(nivel + 1); }
   }
-  addEventListener('pointermove', ev => {
-    if (ev.pointerType === 'touch') return;
-    dedo.x = ev.clientX / innerWidth * 2 - 1; dedo.y = ev.clientY / innerHeight * 2 - 1;
-  }, {passive: true});
-
   const caixa = (a, y) => ({x: a.x, y: presa(a, y) + a.y, s: a.s});
   // o trilho da tela copia o da cena: enquanto o título está preso ela para, quando ele sai ela sai junto
   function assentar() {
@@ -219,20 +236,22 @@ async function ligarObjeto() {
     // onde não há letra, como na loja, vale a última letra já passada
     if (remedir) { remedir = false; medir(); }
     const n = escolher() || medida.alvos.filter(a => a.topo < scrollY).pop() || medida.alvos[0];
-    alvo = n; assentar(); e.a = e.b = +n.n.dataset.letra; e.passagem = 0; e.t = 0; impulso = 0; velho = scrollY;
+    alvo = n; assentar(); e.a = e.b = +n.n.dataset.letra; e.passagem = 0; e.t = 0; impulso = passo = 0; velho = scrollY;
     desvio.x = desvio.y = desvio.s = 0; e.ry = +(n.n.dataset.giro || 0); e.rx = e.rz = 0; e.frase = e.a === 0 ? 1 : 0;
     e.tinta = raiz.classList.contains('claro') ? 1 : 0;
   };
   function quadro(agora) {
     requestAnimationFrame(quadro);
     if (document.hidden) { t0 = agora; return; }
-    // rolagem e metal saem no mesmo quadro, com a mesma posição
+    // rolagem, palavras e metal saem no mesmo quadro, com a mesma posição
     if (pedido) { cancelAnimationFrame(pedido); atualizar(); }
     const real = agora - t0;
-    // em telas de toque de 120 Hz, 60 desenhos por segundo bastam: a rolagem já é nativa
-    if (toque && real < 11) return;
+    // em telas de toque de 120 Hz, 60 desenhos por segundo bastam: a rolagem já é nativa.
+    // o corte fica entre 120 Hz (8,3 ms) e 90 Hz (11,1 ms), longe dos dois, para o ritmo não alternar
+    if (toque && real < 9.7) return;
     const dt = Math.min(.05, real / 1000), y = scrollY, H = innerHeight; t0 = agora;
     if (!medida.alvos) return;
+    deslizar.solto = true; deslizar(dt);
     // uma nova medição troca as fichas das letras: segue a da mesma letra
     if (alvo && !medida.alvos.includes(alvo)) { alvo = medida.alvos[+alvo.n.dataset.letra]; assentar(); }
     const novo = escolher(y) || alvo;
@@ -263,7 +282,9 @@ async function ligarObjeto() {
       if (e.t >= 1) { e.a = e.b; e.passagem = 0; }
     }
     const v = (y - velho) / Math.max(1, H); velho = y;
-    impulso += limite(v * 9, -1.1, 1.1); impulso *= Math.exp(-dt * 3.2);
+    // a velocidade do dedo é filtrada antes de inclinar a letra
+    passo += (v / Math.max(dt, .004) - passo) * (1 - Math.exp(-dt * 9));
+    impulso += limite(passo * dt * 9, -1.1, 1.1); impulso *= Math.exp(-dt * 3.2);
     e.tempo += dt * (1 + Math.abs(impulso) * 1.2);
     const amort = 1 - Math.exp(-dt * 4);
     const base = +(alvo.n.dataset.giro || 0);
@@ -277,12 +298,12 @@ async function ligarObjeto() {
     e.frase += ((quero === 0 ? 1 : 0) - e.frase) * (1 - Math.exp(-dt * 3.2));
     e.palavras = palavras(y);
     tela.style.transform = `translate3d(0,${(-presa(alvo, y)).toFixed(2)}px,0)`;
-    obj.desenhar(e, qualidade, tela0.w, tela0.h);
+    obj.desenhar(e, qualidade, tela0.w, tela0.h, lado);
     avaliar(real, true);
   }
   medirTela();
   requestAnimationFrame(quadro);
-  window.__rubrica = {e, alvos, get qualidade() { return qualidade; }, letra: () => ({cena: alvo && alvo.n.closest('[data-cena]')})};
+  window.__rubrica = {e, alvos, get qualidade() { return qualidade; }, get nivel() { return nivel; }, get lado() { return lado; }, letra: () => ({cena: alvo && alvo.n.closest('[data-cena]')})};
 }
 const objeto = calmo.matches ? Promise.resolve() : ligarObjeto().catch(er => { console.warn('Rubrica estática:', er.message); raiz.classList.remove('com-metal'); });
 
