@@ -1,5 +1,5 @@
-import {criarRubrica} from './rubrica.js?v=11';
-import {introducao} from './intro.js?v=6';
+import {criarRubrica} from './rubrica.js?v=12';
+import {introducao} from './intro.js?v=7';
 
 const raiz = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
@@ -17,12 +17,15 @@ $$('[data-entra]').forEach(n => visto.observe(n));
 /* ---------- capítulo atual: fundo, menu ---------- */
 const capitulos = $$('[data-capitulo]');
 const links = $$('.indice a');
-function capituloAtual() {
-  const meio = innerHeight * .55;
-  let atual = capitulos[0];
-  for (const c of capitulos) if (c.getBoundingClientRect().top <= meio) atual = c;
+let capitulo = -1;
+function capituloAtual(y, h) {
+  let k = 0;
+  capitulos.forEach((c, i) => { if (medida.capitulos[i] - y <= h * .55) k = i; });
+  if (k === capitulo) return;
+  capitulo = k;
+  const atual = capitulos[k];
   raiz.classList.toggle('claro', atual.dataset.fundo === 'claro');
-  raiz.classList.toggle('no-inicio', atual === capitulos[0]);
+  raiz.classList.toggle('no-inicio', k === 0);
   raiz.classList.toggle('no-fim', atual.id === 'contato');
   for (const l of links) {
     if (l.hash === '#' + atual.id) l.setAttribute('aria-current', 'true');
@@ -31,7 +34,7 @@ function capituloAtual() {
 }
 
 /* ---------- movimento ligado à rolagem ---------- */
-const linhas = $$('[data-desliza]').map(n => ({n, cena: n.closest('[data-cena]'), v: +n.dataset.desliza}));
+const linhas = $$('[data-desliza]').map(n => ({n, cena: n.closest('[data-cena]'), v: +n.dataset.desliza, dx: 0}));
 const parala = $$('[data-paralaxe]').map(n => ({n, v: +n.dataset.paralaxe}));
 const tec = $('.tecnicas-palco'), tecNomes = $$('.tecnica');
 const inscricao = $('.seis'), hero = $('.abertura');
@@ -47,34 +50,57 @@ function ligarTecnica(i) {
     $('button', n).setAttribute('aria-expanded', k === i);
   });
 }
+const alvos = $$('.alvo');
+const medida = {};
+function medir() {
+  const y = scrollY, caixa = n => { const r = n.getBoundingClientRect(); return {topo: r.top + y, alto: r.height}; };
+  medida.pagina = raiz.scrollHeight;
+  medida.capitulos = capitulos.map(c => caixa(c).topo);
+  medida.tec = caixa(tec); medida.hero = caixa(hero); medida.inscricao = caixa(inscricao);
+  for (const l of linhas) l.m = caixa(l.cena);
+  for (const p of parala) p.m = caixa(p.n.parentElement);
+  // cada letra é guardada em relação à cena presa em que ela mora
+  medida.alvos = alvos.map(n => {
+    const preso = n.closest('.preso'), r = n.getBoundingClientRect(), p = preso.getBoundingClientRect(), c = caixa(n.closest('[data-cena]'));
+    return {n, x: r.left + r.width / 2, y: r.top - p.top + r.height / 2, s: r.height / 2, largo: r.width, topo: c.topo, curso: Math.max(0, c.alto - p.height)};
+  });
+  const f = linhas.length && linhas[0].n.parentElement;
+  if (f) {
+    const p = f.closest('.preso').getBoundingClientRect();
+    medida.corpo = parseFloat(getComputedStyle(f).fontSize);
+    for (const l of linhas) { const r = l.n.getBoundingClientRect(); l.r = {x: r.left - l.dx, y: r.top - p.top, h: r.height}; }
+  }
+}
+// posição, na janela, do topo da cena presa
+const presa = (a, y) => limite(y, a.topo, a.topo + a.curso) - y;
 function rolar() {
-  const h = innerHeight;
-  capituloAtual();
+  const h = innerHeight, y = scrollY;
+  if (!medida.alvos) medir();
+  capituloAtual(y, h);
   if (larga.matches || calmo.matches) {
-    const r = tec.getBoundingClientRect();
-    const p = limite(-r.top / Math.max(1, r.height - h));
+    const p = limite((y - medida.tec.topo) / Math.max(1, medida.tec.alto - h));
     ligarTecnica(Math.min(tecNomes.length - 1, Math.floor(p * tecNomes.length * .999)));
   }
   if (calmo.matches) return;
-  if (hero.getBoundingClientRect().bottom > 0) hero.style.setProperty('--p', limite(scrollY / h).toFixed(4));
-  for (const {n, cena, v} of linhas) {
-    const r = cena.getBoundingClientRect();
-    if (r.bottom < -h || r.top > h * 2) continue;
-    const p = -r.top / Math.max(1, r.height - h);
+  if (medida.hero.topo + medida.hero.alto > y) hero.style.setProperty('--p', limite(y / h).toFixed(4));
+  for (const l of linhas) {
+    const topo = l.m.topo - y;
+    if (topo + l.m.alto < -h || topo > h * 2) continue;
+    const p = -topo / Math.max(1, l.m.alto - h);
     // as palavras chegam, param alinhadas para a leitura e depois seguem
-    const d = p - .5, x = Math.sign(d) * Math.max(0, Math.abs(d) - .2) * 1.5;
-    n.style.transform = `translate3d(${(x * v).toFixed(2)}vw,0,0)`;
+    const d = p - .5, x = Math.sign(d) * Math.max(0, Math.abs(d) - .2) * 1.5, dx = x * l.v * innerWidth / 100;
+    if (Math.abs(dx - l.dx) < .05) continue;
+    l.dx = dx;
+    l.n.style.transform = `translate3d(${dx.toFixed(2)}px,0,0)`;
   }
-  for (const {n, v} of parala) {
-    const r = n.parentElement.getBoundingClientRect();
-    if (r.bottom < -80 || r.top > h + 80) continue;
-    n.style.transform = `translate3d(0,${(((r.top + r.height / 2) / h - .5) * v).toFixed(2)}%,0) scale(1.14)`;
+  for (const {n, v, m} of parala) {
+    const topo = m.topo - y;
+    if (topo + m.alto < -80 || topo > h + 80) continue;
+    n.style.transform = `translate3d(0,${(((topo + m.alto / 2) / h - .5) * v).toFixed(2)}%,0) scale(1.14)`;
   }
-  const r = inscricao.getBoundingClientRect();
-  if (r.top < h) {
+  if (medida.inscricao.topo - y < h) {
     // termina de escrever no fim real da página, em qualquer altura de tela
-    const falta = document.documentElement.scrollHeight - h - scrollY;
-    inscricao.style.setProperty('--escrita', limite(1 - (falta - 8) / (h * .6)).toFixed(4));
+    inscricao.style.setProperty('--escrita', limite(1 - (medida.pagina - h - y - 8) / (h * .6)).toFixed(4));
   }
 }
 let antes = scrollY;
@@ -86,10 +112,18 @@ function cabecalho() {
   antes = scrollY;
 }
 let pedido = 0;
-const agendar = () => { pedido ||= requestAnimationFrame(() => { pedido = 0; cabecalho(); rolar(); }); };
+let remedir = true;
+function atualizar() {
+  pedido = 0;
+  if (remedir) { remedir = false; medir(); }
+  cabecalho(); rolar();
+}
+const agendar = () => { pedido ||= requestAnimationFrame(atualizar); };
+const mudou = () => { remedir = true; agendar(); };
 addEventListener('scroll', agendar, {passive: true});
-addEventListener('resize', agendar);
-new ResizeObserver(agendar).observe(document.body);
+addEventListener('resize', mudou);
+new ResizeObserver(mudou).observe(document.body);
+document.fonts.ready.then(mudou);
 tecNomes.forEach((n, i) => $('button', n).addEventListener('click', () => {
   if (!larga.matches) return;
   const r = tec.getBoundingClientRect();
@@ -97,37 +131,67 @@ tecNomes.forEach((n, i) => $('button', n).addEventListener('click', () => {
 }));
 
 /* ---------- o objeto ---------- */
-const alvos = $$('.alvo');
 let encaixar = () => {};
 async function ligarObjeto() {
-  const tela = $('.rubrica');
+  const tela = $('.rubrica'), trilho = $('.trilho');
   const obj = await criarRubrica(tela);
   raiz.classList.add('com-metal');
   const e = {x: innerWidth / 2, y: innerHeight * .8, escala: 90, rx: 0, ry: 0, rz: 0, lx: 0, ly: 0, tempo: 0, a: 0, b: 0, passagem: 0, linhas: 0, tinta: 0, alfa: 1, frase: 1};
   const desvio = {x: 0, y: 0, s: 0};
   const dedo = {x: 0, y: 0};
   let alvo = null, t0 = performance.now(), velho = scrollY, impulso = 0, visivel = false;
-  let qualidade = innerWidth < 760 ? Math.min(devicePixelRatio || 1, 1.4) : 1.6, lentos = 0, quadros = 0;
+  // a resolução acompanha a tela do aparelho; cai só se isso de fato devolver fluidez
+  const toque = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
+  // no computador, o dobro nas telas comuns e o nativo nas densas, até dez milhões de pixels
+  const maximo = () => {
+    const dpr = devicePixelRatio || 1;
+    return toque ? Math.min(dpr, 2.5) : Math.min(Math.max(2, Math.min(dpr, 2.5)), Math.sqrt(1e7 / (innerWidth * innerHeight)));
+  };
+  let teto = maximo(), qualidade = teto, tela0 = {w: innerWidth, h: innerHeight};
+  const ritmo = {base: 34, tempos: [], soma: 0, prova: 0, espera: 0};
+  const medirTela = () => {
+    const novo = maximo();
+    if (Math.abs(novo - teto) > .01) { qualidade *= novo / teto; teto = novo; }
+    tela0 = {w: tela.clientWidth || innerWidth, h: tela.clientHeight || innerHeight};
+    if (alvo) assentar();
+  };
+  addEventListener('resize', medirTela);
+  function avaliar(real, desenhou) {
+    if (real > 1500) return;
+    ritmo.tempos.push(real); ritmo.soma += real;
+    if (ritmo.tempos.length < 50 && !(ritmo.soma > 1200 && ritmo.tempos.length > 4)) return;
+    const m = ritmo.tempos.sort((a, b) => a - b)[ritmo.tempos.length >> 1]; ritmo.tempos = []; ritmo.soma = 0;
+    // o passo natural do aparelho: em economia de energia ele já é de 33 ms, e isso não é culpa do desenho
+    ritmo.base = Math.min(ritmo.base, m);
+    if (!desenhou) return;
+    if (ritmo.prova) {
+      if (m > ritmo.prova * .9) { qualidade = Math.min(teto, qualidade / .8); ritmo.espera = 12; }
+      ritmo.prova = 0;
+    } else if (ritmo.espera) ritmo.espera--;
+    else if (m > Math.max(12, ritmo.base * 1.5) && qualidade > Math.min(1.25, teto)) { ritmo.prova = m; qualidade = Math.max(Math.min(1.25, teto), qualidade * .8); }
+  }
   addEventListener('pointermove', ev => {
     if (ev.pointerType === 'touch') return;
     dedo.x = ev.clientX / innerWidth * 2 - 1; dedo.y = ev.clientY / innerHeight * 2 - 1;
   }, {passive: true});
 
-  const caixa = n => {
-    const r = n.getBoundingClientRect();
-    return {x: r.left + r.width / 2, y: r.top + r.height / 2, s: r.height / 2, r};
-  };
-  function escolher() {
+  const caixa = (a, y) => ({x: a.x, y: presa(a, y) + a.y, s: a.s});
+  // o trilho da tela copia o da cena: enquanto o título está preso ela para, quando ele sai ela sai junto
+  function assentar() {
+    trilho.style.top = alvo.topo + 'px';
+    trilho.style.height = alvo.curso + tela0.h + 'px';
+  }
+  function escolher(y = scrollY) {
     // o próximo capítulo assume assim que sua marca entra na tela
     let melhor = null;
-    for (const n of alvos) {
-      const r = n.getBoundingClientRect();
-      if (r.width && r.top < innerHeight * .8 && r.bottom > -r.height * .25) melhor = n;
+    for (const a of medida.alvos) {
+      const c = presa(a, y) + a.y;
+      if (a.largo && c - a.s < innerHeight * .8 && c + a.s > -a.s * .5) melhor = a;
     }
     return melhor;
   }
   // palavras do manifesto: o motor recebe o desenho e a posição de cada uma
-  const frase = $$('.frase span'), cenaZ = $('.manifesto');
+  const frase = $$('.frase span');
   let fonte = null;
   function escreverPalavras() {
     const teto = innerWidth < 760 ? 1024 : 2048, c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true});
@@ -142,59 +206,68 @@ async function ligarObjeto() {
     obj.escrever(c);
   }
   document.fonts.load('400 100px Angel').then(escreverPalavras);
-  function palavras() {
-    if (!fonte || cenaZ.getBoundingClientRect().bottom < 0) return null;
-    const F = parseFloat(getComputedStyle(frase[0].parentElement).fontSize);
-    return frase.map(n => {
-      const r = n.getBoundingClientRect(), base = r.top + (r.height - (fonte.sobe + fonte.desce) * F) / 2 + fonte.sobe * F;
-      return {x: r.left - F * .15, y: base - F * 1.02, w: F * fonte.maior, h: F * 1.4};
+  function palavras(y) {
+    if (!fonte || !linhas[0].r || linhas[0].m.topo + linhas[0].m.alto < y) return null;
+    const F = medida.corpo, topo = presa(medida.alvos[0], y);
+    return linhas.map(({r, dx}) => {
+      const base = topo + r.y + (r.h - (fonte.sobe + fonte.desce) * F) / 2 + fonte.sobe * F;
+      return {x: r.x + dx - F * .15, y: base - F * 1.02, w: F * fonte.maior, h: F * 1.4};
     });
   }
   // depois de um salto pelo menu, a letra já está pousada no capítulo
   encaixar = () => {
     // onde não há letra, como na loja, vale a última letra já passada
-    const n = escolher() || alvos.filter(a => a.getBoundingClientRect().top < innerHeight * .5).pop() || alvos[0];
-    alvo = n; e.a = e.b = +n.dataset.letra; e.passagem = 0; e.t = 0; impulso = 0; velho = scrollY;
-    desvio.x = desvio.y = desvio.s = 0; e.ry = +(n.dataset.giro || 0); e.rx = e.rz = 0; e.frase = e.a === 0 ? 1 : 0;
+    if (remedir) { remedir = false; medir(); }
+    const n = escolher() || medida.alvos.filter(a => a.topo < scrollY).pop() || medida.alvos[0];
+    alvo = n; assentar(); e.a = e.b = +n.n.dataset.letra; e.passagem = 0; e.t = 0; impulso = 0; velho = scrollY;
+    desvio.x = desvio.y = desvio.s = 0; e.ry = +(n.n.dataset.giro || 0); e.rx = e.rz = 0; e.frase = e.a === 0 ? 1 : 0;
     e.tinta = raiz.classList.contains('claro') ? 1 : 0;
   };
   function quadro(agora) {
     requestAnimationFrame(quadro);
     if (document.hidden) { t0 = agora; return; }
-    const real = agora - t0, dt = Math.min(.05, real / 1000); t0 = agora;
-    const novo = escolher() || alvo;
+    // rolagem e metal saem no mesmo quadro, com a mesma posição
+    if (pedido) { cancelAnimationFrame(pedido); atualizar(); }
+    const real = agora - t0;
+    // em telas de toque de 120 Hz, 60 desenhos por segundo bastam: a rolagem já é nativa
+    if (toque && real < 11) return;
+    const dt = Math.min(.05, real / 1000), y = scrollY, H = innerHeight; t0 = agora;
+    if (!medida.alvos) return;
+    // uma nova medição troca as fichas das letras: segue a da mesma letra
+    if (alvo && !medida.alvos.includes(alvo)) { alvo = medida.alvos[+alvo.n.dataset.letra]; assentar(); }
+    const novo = escolher(y) || alvo;
     if (!novo) return;
     if (novo !== alvo) {
-      const c = caixa(novo);
+      const c = caixa(novo, y);
       if (alvo && visivel) { desvio.x = e.x - c.x; desvio.y = e.y - c.y; desvio.s = e.escala - c.s; }
-      else { desvio.x = 0; desvio.y = scrollY >= velho ? innerHeight * .35 : -innerHeight * .35; desvio.s = -c.s * .45; }
-      alvo = novo;
+      else { desvio.x = 0; desvio.y = y >= velho ? H * .35 : -H * .35; desvio.s = -c.s * .45; }
+      alvo = novo; assentar();
     }
-    const c = caixa(alvo), k = Math.exp(-dt * 3.4);
+    const c = caixa(alvo, y), k = Math.exp(-dt * 3.4);
     desvio.x *= k; desvio.y *= k; desvio.s *= k;
     e.x = c.x + desvio.x; e.y = c.y + desvio.y; e.escala = Math.max(8, c.s + desvio.s);
 
     const alcance = e.escala * 1.4;
-    const linhasAlvo = .85 * suave(limite(1 - Math.abs(c.y - innerHeight / 2) / (innerHeight * .72)));
+    const linhasAlvo = .85 * suave(limite(1 - Math.abs(c.y - H / 2) / (H * .72)));
     e.linhas += (linhasAlvo - e.linhas) * (1 - Math.exp(-dt * 3));
-    visivel = e.y > -alcance && e.y < innerHeight + alcance;
-    if (!visivel && e.linhas < .01) { if (tela.dataset.ativa !== 'nao') { obj.limpar(); tela.dataset.ativa = 'nao'; } velho = scrollY; return; }
+    visivel = e.y > -alcance && e.y < H + alcance;
+    if (!visivel && e.linhas < .01) { if (tela.dataset.ativa !== 'nao') { obj.limpar(); tela.dataset.ativa = 'nao'; } velho = y; avaliar(real, false); return; }
     tela.dataset.ativa = 'sim';
 
     // passagem de uma letra para a outra
-    const quero = +alvo.dataset.letra;
+    const quero = +alvo.n.dataset.letra;
     if (e.a === e.b && quero !== e.a) { e.b = quero; e.passagem = 0; e.t = 0; }
     if (e.a !== e.b) {
       e.t += dt / 1.25;
       e.passagem = suave(limite(e.t));
       if (e.t >= 1) { e.a = e.b; e.passagem = 0; }
     }
-    const v = (scrollY - velho) / Math.max(1, innerHeight); velho = scrollY;
+    const v = (y - velho) / Math.max(1, H); velho = y;
     impulso += limite(v * 9, -1.1, 1.1); impulso *= Math.exp(-dt * 3.2);
     e.tempo += dt * (1 + Math.abs(impulso) * 1.2);
     const amort = 1 - Math.exp(-dt * 4);
-    const base = +(alvo.dataset.giro || 0);
-    const curso = limite((c.y - innerHeight / 2) / innerHeight, -1, 1);
+    const base = +(alvo.n.dataset.giro || 0);
+    const curso = limite((c.y - H / 2) / H, -1, 1);
     e.ry += (base + dedo.x * .24 + Math.sin(e.tempo * .42) * .1 + impulso * .42 - e.ry) * amort;
     e.rx += (dedo.y * .2 + curso * .5 + Math.sin(e.tempo * .31) * .06 - e.rx) * amort;
     e.rz += (impulso * .1 - e.rz) * amort;
@@ -202,16 +275,14 @@ async function ligarObjeto() {
     e.tinta += ((raiz.classList.contains('claro') ? 1 : 0) - e.tinta) * (1 - Math.exp(-dt * 5));
     // no manifesto o Z recolhe os losangos; eles voltam ao seguir para o próximo capítulo
     e.frase += ((quero === 0 ? 1 : 0) - e.frase) * (1 - Math.exp(-dt * 3.2));
-    e.palavras = palavras();
-    obj.desenhar(e, qualidade);
-
-    // reduz a resolução em aparelhos que não acompanham
-    quadros++;
-    if (real > 24 && real < 200) lentos++;
-    if (quadros === 60) { if (lentos > 24 && qualidade > .62) qualidade = Math.max(.6, qualidade * .82); quadros = lentos = 0; }
+    e.palavras = palavras(y);
+    tela.style.transform = `translate3d(0,${(-presa(alvo, y)).toFixed(2)}px,0)`;
+    obj.desenhar(e, qualidade, tela0.w, tela0.h);
+    avaliar(real, true);
   }
+  medirTela();
   requestAnimationFrame(quadro);
-  window.__rubrica = {e, alvos, get qualidade() { return qualidade; }};
+  window.__rubrica = {e, alvos, get qualidade() { return qualidade; }, letra: () => ({cena: alvo && alvo.n.closest('[data-cena]')})};
 }
 const objeto = calmo.matches ? Promise.resolve() : ligarObjeto().catch(er => { console.warn('Rubrica estática:', er.message); raiz.classList.remove('com-metal'); });
 

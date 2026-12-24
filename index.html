@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/angel-wish.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/hero-larga.webp" as="image" media="(min-width:601px)">
 <link rel="preload" href="assets/hero-media.webp" as="image" media="(max-width:600px)">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <script>
 (d=>{d.classList.replace('no-js','js');
 // a introdução só toca no topo da página, sem âncora e sem pedido de menos movimento
@@ -19,7 +19,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.cl
 </head>
 <body>
 <a class="pular" href="#obras">Ir para as tatuagens</a>
-<canvas class="rubrica" aria-hidden="true"></canvas>
+<div class="palco" aria-hidden="true"><div class="trilho"><canvas class="rubrica"></canvas></div></div>
 
 <header class="topo">
   <a class="marca" href="#inicio" aria-label="Pedro Zenith, início">Pedro Zenith</a>
@@ -225,6 +225,6 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.cl
     <button class="acao acao-cheia" type="submit">Preparar mensagem no WhatsApp</button>
   </form>
 </dialog>
-<script type="module" src="app.js?v=16"></script>
+<script type="module" src="app.js?v=17"></script>
 </body>
 </html>

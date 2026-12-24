@@ -1,6 +1,6 @@
 // Introdução: gotas de metal pousam no escuro, escorrem por dentro dos traços da assinatura,
 // se fundem e assentam na tinta branca do retrato. O último quadro é a própria abertura.
-import {ESTUDIO} from './rubrica.js?v=11';
+import {ESTUDIO} from './rubrica.js?v=12';
 
 const LARG = 740, ALT = 985, FIM = 5;
 // onde cada gota pousa, nas unidades do pôster; as mesmas de ferramentas/metal-intro.cjs
