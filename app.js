@@ -23,6 +23,7 @@ function capituloAtual() {
   for (const c of capitulos) if (c.getBoundingClientRect().top <= meio) atual = c;
   raiz.classList.toggle('claro', atual.dataset.fundo === 'claro');
   raiz.classList.toggle('no-inicio', atual === capitulos[0]);
+  raiz.classList.toggle('no-fim', atual.id === 'contato');
   for (const l of links) {
     if (l.hash === '#' + atual.id) l.setAttribute('aria-current', 'true');
     else l.removeAttribute('aria-current');
@@ -97,6 +98,7 @@ tecNomes.forEach((n, i) => $('button', n).addEventListener('click', () => {
 
 /* ---------- o objeto ---------- */
 const alvos = $$('.alvo');
+let encaixar = () => {};
 async function ligarObjeto() {
   const tela = $('.rubrica');
   const obj = await criarRubrica(tela);
@@ -148,6 +150,14 @@ async function ligarObjeto() {
       return {x: r.left - F * .15, y: base - F * 1.02, w: F * fonte.maior, h: F * 1.4};
     });
   }
+  // depois de um salto pelo menu, a letra já está pousada no capítulo
+  encaixar = () => {
+    const n = escolher();
+    if (!n) return;
+    alvo = n; e.a = e.b = +n.dataset.letra; e.passagem = 0; e.t = 0; impulso = 0; velho = scrollY;
+    desvio.x = desvio.y = desvio.s = 0; e.ry = +(n.dataset.giro || 0); e.rx = e.rz = 0; e.frase = e.a === 0 ? 1 : 0;
+    e.tinta = raiz.classList.contains('claro') ? 1 : 0;
+  };
   function quadro(agora) {
     requestAnimationFrame(quadro);
     if (document.hidden) { t0 = agora; return; }
@@ -236,7 +246,7 @@ function abrir(d) { d.showModal(); raiz.classList.add('travado'); }
 $$('dialog').forEach(d => {
   d.addEventListener('close', () => raiz.classList.remove('travado'));
   d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
-  $$('[data-fechar]', d).forEach(b => b.addEventListener('click', () => d.close()));
+  $$('[data-fechar]', d).forEach(b => b.addEventListener('click', () => d.id === 'menu' ? fecharMenu() : d.close()));
 });
 
 const visor = $('#visor'), obras = $$('.obra button');
@@ -259,7 +269,58 @@ visor.addEventListener('close', () => obras[n].focus({preventScroll: true}));
 
 const menu = $('#menu');
 $('.abre-menu').addEventListener('click', () => abrir(menu));
-$$('a', menu).forEach(a => a.addEventListener('click', () => menu.close()));
+async function fecharMenu() {
+  if (!menu.open || menu.classList.contains('saindo')) return;
+  menu.classList.add('saindo');
+  await Promise.all(menu.getAnimations().map(a => a.finished.catch(() => {})));
+  menu.close();
+}
+menu.addEventListener('close', () => menu.classList.remove('saindo', 'escolhido'));
+menu.addEventListener('cancel', ev => { ev.preventDefault(); fecharMenu(); });
+
+/* ---------- passagem: do item do menu ao capítulo ---------- */
+const folha = $('.passagem'), letraFolha = $('i', folha);
+const CORTE = 'cubic-bezier(.76,0,.18,1)';
+let cruzando = false;
+async function atravessar(hash) {
+  cruzando = true;
+  const destino = $(hash), alvo = $('.capitular .alvo', destino), noMenu = menu.open;
+  // o desenho da letra ocupa o lugar exato em que o metal estará
+  let x = innerWidth / 2, y = innerHeight / 2, lado = Math.min(innerWidth, innerHeight) * .7, letra = 'z';
+  if (alvo) {
+    const r = alvo.getBoundingClientRect(), p = alvo.closest('.preso').getBoundingClientRect();
+    x = r.left + r.width / 2; y = r.top - p.top + r.height / 2; lado = r.height; letra = 'zenith'[alvo.dataset.letra];
+  }
+  Object.assign(letraFolha.style, {left: x - lado / 2 + 'px', top: y - lado / 2 + 'px', width: lado + 'px', height: lado + 'px', backgroundImage: `url(assets/letra-${letra}.webp?v=2)`});
+  try {
+    (noMenu ? menu : document.body).append(folha);
+    folha.style.display = 'block';
+    folha.style.background = noMenu ? 'none' : '';
+    menu.classList.toggle('escolhido', noMenu);
+    const escreve = letraFolha.animate({clipPath: ['polygon(0 0,0 0,-60% 100%,-60% 100%)', 'polygon(0 0,160% 0,100% 100%,-60% 100%)']}, {duration: 480, delay: noMenu ? 180 : 200, easing: CORTE, fill: 'both'});
+    if (!noMenu) await folha.animate({clipPath: ['polygon(0 145%,100% 100%,100% 145%,0 145%)', 'polygon(0 0,100% -45%,100% 145%,0 145%)']}, {duration: 540, easing: CORTE, fill: 'both'}).finished;
+    await escreve.finished;
+    folha.style.background = '';
+    if (noMenu) { document.body.append(folha); menu.close(); }
+    history.pushState(null, '', hash);
+    destino.scrollIntoView({behavior: 'instant', block: 'start'});
+    if (!destino.hasAttribute('tabindex')) destino.tabIndex = -1;
+    destino.focus({preventScroll: true});
+    rolar(); encaixar();
+    await new Promise(r => setTimeout(r, 90));
+    await folha.animate({clipPath: ['polygon(0 0,100% 0,100% 100%,0 145%)', 'polygon(0 0,100% 0,100% -45%,0 0)']}, {duration: 660, easing: CORTE, fill: 'both'}).finished;
+  } finally {
+    folha.style.display = 'none';
+    [folha, letraFolha].forEach(n => n.getAnimations().forEach(a => a.cancel()));
+    cruzando = false;
+  }
+}
+$$('.indice a,.marca,.rodape a[href^="#"],#menu a').forEach(a => a.addEventListener('click', ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+  if (calmo.matches) { menu.close(); return; }
+  ev.preventDefault();
+  if (!cruzando) atravessar(a.hash);
+}));
 
 /* ---------- gavetas: altura e conteúdo se abrem no mesmo gesto ---------- */
 function gaveta(d, abrir) {
