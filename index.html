@@ -1,166 +1,213 @@
 <!doctype html>
 <html lang="pt-BR" class="no-js">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0a0a0a">
-  <meta name="description" content="Pedro Zenith, tatuagem autoral, dark lettering e freehand em Brasília.">
-  <title>Pedro Zenith | Ateliê vivo</title>
-  <link rel="preload" href="assets/angel-wish.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fundo-expandido.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=6">
-  <link rel="stylesheet" href="media-refinements.css?v=8">
-  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js')</script>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" href="assets/inscricao.png" as="image">
-  <link rel="stylesheet" href="v2-gallery.css?v=2">
-  <link rel="stylesheet" href="v2.css?v=18">
-  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-active');window.zenithIntroFailSafe=setTimeout(()=>document.documentElement.classList.remove('intro-active'),6000)}</script>
-<link rel="stylesheet" href="content-upgrade.css?v=16">
-<link rel="stylesheet" href="flow-upgrade.css?v=22">
-<link rel="stylesheet" href="desktop-layout.css?v=24"><link rel="stylesheet" href="ink-sequence.css?v=idea1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a0a">
+<title>Pedro Zenith | Tatuagem autoral em Brasília</title>
+<meta name="description" content="Pedro Zenith, tatuagem autoral, dark lettering e freehand em Brasília.">
+<link rel="icon" href="assets/letra-z.webp" type="image/webp">
+<link rel="preload" href="assets/angel-wish.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/hero-larga.webp" as="image" media="(min-width:601px)">
+<link rel="preload" href="assets/hero-media.webp" as="image" media="(max-width:600px)">
+<link rel="stylesheet" href="style.css?v=15">
+<script>
+(d=>{d.classList.replace('no-js','js');
+// a introdução só toca no topo da página, sem âncora e sem pedido de menos movimento
+if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');addEventListener('error',()=>d.classList.remove('intro'));setTimeout(()=>d.classList.contains('intro')&&!d.classList.contains('intro-viva')&&d.classList.remove('intro'),6000)}})(document.documentElement)
+</script>
 </head>
-<body class="zenith-v2">
-  <div class="site-intro" role="status" aria-label="Carregando Pedro Zenith"><img class="intro-ink" src="assets/inscricao.png" alt="" aria-hidden="true" width="724" height="2172" fetchpriority="high"></div>
-  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <header class="site-header">
-    <a class="wordmark" href="#inicio" aria-label="Pedro Zenith, início"><span>Pedro</span> Zenith</a>
-    <nav class="desktop-nav" aria-label="Navegação principal"><a href="#obras">Tatuagens</a><a href="#tecnicas">Técnicas</a><a href="#gesto">Como funciona</a><a href="#artista">Sobre Pedro</a><a href="#contato">Contato</a></nav>
+<body>
+<a class="pular" href="#obras">Ir para as tatuagens</a>
+<canvas class="rubrica" aria-hidden="true"></canvas>
 
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"><span>Menu</span><i aria-hidden="true"></i></button>
-    <nav id="mobile-menu" class="mobile-menu" aria-label="Navegação móvel" hidden><a href="#obras">Tatuagens</a><a href="#tecnicas">Técnicas</a><a href="#gesto">Como funciona</a><a href="#artista">Sobre Pedro</a><a href="#contato">Contato</a><div class="menu-complement"><a href="#cuidados" data-care-open>Cuidados com a tatuagem</a><a href="#workshop">Workshop para tatuadores</a></div></nav>
-  </header>
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Pedro Zenith, início">Pedro Zenith</a>
+  <nav class="indice" aria-label="Principal">
+    <a href="#obras"><b aria-hidden="true">E</b>Tatuagens</a>
+    <a href="#tecnicas"><b aria-hidden="true">N</b>Técnicas</a>
+    <a href="#processo"><b aria-hidden="true">I</b>Como funciona</a>
+    <a href="#artista"><b aria-hidden="true">T</b>Sobre Pedro</a>
+    <a href="#contato"><b aria-hidden="true">H</b>Contato</a>
+  </nav>
+  <button class="abre-menu" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button>
+</header>
 
-  <main id="conteudo"><div class="site-ink" aria-hidden="true"><div class="site-ink-reveal"><div class="site-ink-pattern"></div></div></div>
-    <section id="inicio" class="hero motion-zone" aria-labelledby="hero-title">
-      <div class="hero-atmosphere" aria-hidden="true"></div>
-
-      <div class="hero-portrait"><svg class="original-portrait" viewBox="0 0 740 985" role="img" aria-label="Fotografia original de Pedro Zenith olhando para trás, com sua assinatura ZENITH acima">
-<defs>
-<linearGradient id="edge-fade"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
-<mask id="poster-feather"><rect width="740" height="1600" fill="url(#edge-fade)"/></mask>
-<mask id="body-feather"><path d="M160 1255 L162 1120 C173 1035 212 965 252 916 L278 866 L277 798 L282 746 L283 689 C283 632 332 604 389 610 C443 610 470 640 470 689 L470 759 L476 791 L461 827 L442 851 L419 864 L416 895 C458 925 474 985 486 1054 L519 1255 Z" fill="white" style="filter:blur(4px)"/><path d="M140 1120 Q170 1156 220 1195" fill="none" stroke="black" stroke-width="16"/></mask>
-<filter id="erase-white-line" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -5 -5 -5 0 13"/></filter>
-<clipPath id="lower-shirt"><rect x="0" y="950" width="740" height="400"/></clipPath><clipPath id="upper-person"><rect x="0" y="590" width="740" height="360"/></clipPath>
-<clipPath id="original-body"><path d="M143 1255 L145 1160 C145 1103 159 1044 181 1000 C200 961 223 933 243 904 L262 867 L270 817 C258 797 261 765 275 749 L274 702 C273 665 289 631 319 615 C354 595 401 602 426 613 C457 623 473 645 475 680 L476 725 C477 742 470 751 472 768 L479 785 C482 795 473 801 467 805 C470 821 458 844 445 854 L422 864 L422 884 C449 891 471 921 483 956 C507 1018 510 1090 515 1159 L521 1255 Z"/></clipPath>
-<clipPath id="original-signature"><rect x="0" y="268" width="740" height="332"/></clipPath>
-<filter id="white-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 1.4 1.4 1.4 0 -3.2"/></filter>
-<mask id="without-counter"><rect width="740" height="1600" fill="white"/><circle cx="682" cy="320" r="36" fill="black"/></mask>
-</defs>
-<g transform="translate(0 -268)"><image href="assets/portrait-sem-orbitas.webp" width="740" height="1600" mask="url(#poster-feather)"/><g mask="url(#poster-feather)"><image href="assets/portrait-original.webp" width="740" height="1600" clip-path="url(#original-signature)" mask="url(#without-counter)"/></g><g mask="url(#body-feather)"><image href="assets/portrait-original.webp" width="740" height="1600" clip-path="url(#upper-person)"/><image href="assets/portrait-original.webp" width="740" height="1600" clip-path="url(#lower-shirt)" filter="url(#erase-white-line)"/></g></g>
-</svg></div>
-      <div class="hero-copy">
-
-        <h1 id="hero-title">A pele é<br><em>território.</em></h1>
-        <p class="hero-lead">Tatuagem autoral em Brasília. Desenhos pensados para acompanhar o seu corpo.</p>
-        <div class="hero-actions"><a class="action action-light" href="#obras"><span>Ver tatuagens</span><i aria-hidden="true"></i></a><a class="flow-link" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20conversar%20sobre%20minha%20ideia%20de%20tatuagem." target="_blank" rel="noopener noreferrer">Conversar sobre minha ideia</a></div>
-      </div>
-      <div class="hero-foot"><span>Pedro Zenith</span><span>8 anos tatuando · Brasília, DF</span><a href="#obras">Role para descobrir</a></div>
-    </section>
-    <div class="ink-sequence">
-      <canvas class="ink-sequence__canvas" aria-hidden="true"></canvas>
-      <section id="tinta" class="ink-sequence__chapter ink-sequence__chapter--first" aria-labelledby="ink-first-title">
-        <div class="ink-sequence__viewport">
-          <div class="ink-sequence__copy">
-            <h2 id="ink-first-title">Como pedir um orçamento</h2>
-            <p>Você pode começar a conversa mesmo com a ideia em aberto.</p>
-            <p>Conte onde quer tatuar e o tamanho que imagina. Se tiver uma referência, diga o que chamou sua atenção no desenho.</p>
-            <p>Quer cobrir uma tatuagem? Inclua uma foto nítida da região inteira, em luz natural, para Pedro avaliar o espaço disponível.</p>
-            <a data-idea-open class="flow-link" href="https://wa.me/5561981110353?text=Oi%2C%20Pedro!%20Quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Contar minha ideia ao Pedro</a>
-          </div>
-          <figure class="ink-sequence__tile" aria-hidden="true"></figure>
-        </div>
-      </section>
-
-
-
-
-    <section id="obras" class="works chapter portfolio-mosaic" aria-labelledby="works-title">
-      <header class="portfolio-title">
-        <h2 id="works-title">Tatuagens</h2>
-      </header>
-      <div class="portfolio-grid"><figure><img src="assets/a13-braco.webp" alt="Composição no braço" loading="lazy"></figure><figure><img src="assets/a14-mao.webp" alt="Preto e vermelho na mão" loading="lazy"></figure><figure><img src="assets/a08-lettering-perna.webp" alt="Dark lettering na panturrilha" loading="lazy"></figure><figure><img src="assets/a16-pescoco.jpeg" alt="Ornamental no pescoço" loading="lazy"></figure>    <figure class="hero-film portfolio-film" aria-label="Vídeo de tatuagens de Pedro Zenith">
-      <video muted loop playsinline preload="metadata" poster="assets/zenith-process-poster.jpg" aria-label="Registro em vídeo de tatuagens de Pedro Zenith" disablepictureinpicture disableremoteplayback>
-        <source src="assets/zenith-process.mp4" type="video/mp4">
-      </video>
-    </figure><figure><img src="assets/braco-740.webp" alt="Traço e espaço negativo" loading="lazy"></figure><figure><img src="assets/blackout-740.webp" alt="Blackout" loading="lazy"></figure><figure><img src="assets/lettering-740.webp" alt="Dark lettering" loading="lazy"></figure><figure><img src="assets/original-head-profile.svg" alt="Composição na cabeça e no pescoço" loading="lazy"></figure></div>
-    </section>
-
-    <section id="fumaca" class="ink-sequence__chapter ink-sequence__chapter--middle" aria-labelledby="ink-middle-title">
-        <div class="ink-sequence__viewport">
-          <div class="ink-sequence__copy">
-            <h2 id="ink-middle-title">Depois da sessão</h2>
-            <p>Saia do estúdio sabendo quando retirar o curativo e como cuidar da pele em casa.</p>
-            <p>Combine a retirada do curativo com Pedro. Na hora de lavar, use água e sabonete suave e seque com toques leves.</p>
-            <p>Enquanto a pele cicatriza, proteja a tatuagem do sol direto e evite piscina, mar e banhos de imersão. Prefira roupas que não grudem na região.</p>
-            <a class="flow-link" href="#cuidados" data-care-open>Consultar os cuidados</a>
-          </div>
-          <figure class="ink-sequence__tile" aria-hidden="true"></figure>
-        </div>
-      </section>
-    <section id="tecnicas" class="techniques chapter" aria-labelledby="techniques-title">
-    <span id="freehand" class="anchor-alias" aria-hidden="true"></span>
-    <header class="technique-heading"><h2 id="techniques-title">Linguagens<br>e técnicas.</h2><p>Conheça as técnicas e veja qual delas se aproxima da sua ideia. Pedro ajuda a definir o caminho para o seu projeto.</p></header>
-    <div class="technique-rail" data-techniques><div class="technique-track" id="techniques-track" tabindex="0" role="region" aria-label="Técnicas de tatuagem, deslize para explorar"><article class="technique-card" id="technique-0" aria-labelledby="technique-title-0"><figure class="technique-photo"><img src="assets/a21-freehand-braco.webp" alt="Esboço em vermelho desenhado diretamente sobre o braço" loading="lazy" decoding="async" draggable="false"></figure><div class="technique-copy"><h3 id="technique-title-0">Freehand</h3><p>O esboço é desenhado diretamente na pele. Linha, escala e direção são ajustadas ao corpo antes de começar a tatuagem.</p></div></article>
-<article class="technique-card" id="technique-1" aria-labelledby="technique-title-1"><figure class="technique-photo"><img src="assets/a08-lettering-perna.webp" alt="Dark lettering tatuado na panturrilha" loading="lazy" decoding="async" draggable="false"></figure><div class="technique-copy"><h3 id="technique-title-1">Dark lettering</h3><p>Letras ganham curvas, pontas e contraste. A escrita participa da composição e acompanha o ritmo do corpo.</p></div></article>
-<article class="technique-card" id="technique-2" aria-labelledby="technique-title-2"><figure class="technique-photo"><img src="assets/original-neck-profile.svg" alt="Composição ornamental tatuada no pescoço" loading="lazy" decoding="async" draggable="false"></figure><div class="technique-copy"><h3 id="technique-title-2">Dark ornamental</h3><p>Formas, curvas e espaços vazios constroem o desenho. O ornamento se organiza em relação à anatomia.</p></div></article>
-<article class="technique-card" id="technique-3" aria-labelledby="technique-title-3"><figure class="technique-photo"><img src="assets/blackout-740.webp" alt="Tatuagem com preenchimento preto" loading="lazy" decoding="async" draggable="false"></figure><div class="technique-copy"><h3 id="technique-title-3">Blackout</h3><p>Áreas de preto estruturam a peça e criam contraste. Podem ser o centro do projeto ou se integrar a outros elementos.</p></div></article>
-<article class="technique-card" id="technique-4" aria-labelledby="technique-title-4"><figure class="technique-photo"><img src="assets/a13-braco.webp" alt="Referência ilustrativa de uma composição no braço" loading="lazy" decoding="async" draggable="false"></figure><div class="technique-copy"><h3 id="technique-title-4">Coberturas</h3><p>Uma tatuagem existente pode entrar numa nova composição. Pedro avalia a área e as possibilidades antes de definir a proposta.</p><small class="illustration-note">Imagem ilustrativa</small></div></article></div>
-    <div class="technique-controls"><span class="technique-count" aria-live="off">01 / 05</span><p>Deslize para explorar</p><div><button type="button" data-tech-prev aria-controls="techniques-track">Anterior</button><button type="button" data-tech-play aria-pressed="false">Pausar</button><button type="button" data-tech-next aria-controls="techniques-track">Próxima</button></div></div></div>
-    <a class="flow-link technique-process-link" href="#gesto">Entender como funciona sua tatuagem</a>
-  </section>
-<section id="gesto" class="creation-process chapter" aria-labelledby="process-title"><div class="process-intro"><h2 id="process-title">Como funciona<br>sua tatuagem</h2><p>Da primeira conversa à sessão, você participa das decisões sobre a sua tatuagem. Veja como começar.</p></div><ol class="process-steps"><li><span class="process-number" aria-hidden="true">01</span><div><h3>Sua ideia</h3><p>Envie sua ideia ou a arte que escolheu, a região do corpo e o tamanho aproximado. Se ainda não souber, conte o que imagina.</p></div></li><li><span class="process-number" aria-hidden="true">02</span><div><h3>Orçamento e data</h3><p>Pedro avalia a proposta e conversa com você sobre valores, quantidade de sessões e datas disponíveis.</p></div></li><li><span class="process-number" aria-hidden="true">03</span><div><h3>Desenho e aprovação</h3><p>Antes de tatuar, vocês conferem o desenho, o tamanho e o encaixe no corpo.</p></div></li><li><span class="process-number" aria-hidden="true">04</span><div><h3>Sessão e cuidados</h3><p>Depois da sessão, Pedro orienta os cuidados com a pele. Projetos maiores podem continuar em outros encontros.</p></div></li></ol><div class="process-actions"><a class="action action-accent" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20conversar%20sobre%20minha%20ideia%20de%20tatuagem." target="_blank" rel="noopener noreferrer"><span>Conversar sobre minha ideia</span><i aria-hidden="true"></i></a><details id="cuidados" class="care-disclosure"><summary class="care-trigger">Cuidados com a tatuagem <i aria-hidden="true"></i></summary><div class="care-panel">
-    <header class="care-heading"><div><h2 id="care-title">Cuide da<br>sua marca.</h2></div><button class="care-close" type="button" hidden>Fechar <span aria-hidden="true">×</span></button></header>
-    <div class="care-body"><p class="care-intro">Estas são as orientações de Pedro para depois da sessão. Confirme com ele quando retirar o curativo.</p>
-    <section><h3>Primeiros três dias</h3><p>Pedro orienta dar atenção especial à limpeza desde as primeiras horas. Após retirar o curativo conforme orientado, lave a tatuagem de três a quatro vezes ao dia com Protex Neutro. Deixe o creme para o final do terceiro dia.</p></section>
-    <section><h3>Banho e roupa de cama</h3><p>Na primeira semana, Pedro recomenda banhos frios e rápidos. Seque a região com papel toalha limpo, encostando de leve. Troque os lençóis após a sessão.</p></section>
-    <section><h3>Hidratação</h3><p>No final do terceiro dia, comece com uma camada fina de creme. As opções indicadas por Pedro são Cetaphil ou CeraVe. Ele sugere Nivea Milk como última opção.</p></section>
-    <section><h3>Sol</h3><p>Evite sol direto por pelo menos 15 dias e enquanto a pele cicatriza. Pedro orienta usar protetor solar na tatuagem a partir de 30 dias, desde que esteja completamente cicatrizada.</p></section>
-    <section><h3>Alimentação</h3><p>Pedro não proíbe alimentos. Sua orientação é moderar chocolate, bacon e outras comidas gordurosas, ovos e frutos do mar.</p></section>
-    <section><h3>Dúvidas durante a cicatrização</h3><p>Se perceber uma alteração incomum, entre em contato com Pedro para orientação.</p></section>
-    <section class="care-attention"><h3>Quando buscar atendimento</h3><p>Vermelhidão que se espalha, dor crescente, pus ou febre precisam de avaliação médica. Procure atendimento prontamente e avise Pedro. Não espere apenas uma resposta pelo WhatsApp.</p></section>
-    <a class="action action-dark" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20cuidados%20da%20tatuagem." target="_blank" rel="noopener noreferrer">Tirar uma dúvida com Pedro</a>
-    <p class="care-sources">Leitura de apoio: <a href="https://eadv.org/wp-content/uploads/2023/04/EADV-TATTOO-Tattoo-Aftercare.pdf" target="_blank" rel="noopener noreferrer">EADV</a> e <a href="https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions" target="_blank" rel="noopener noreferrer">American Academy of Dermatology</a>.</p></div>
-  </div></details></div></section>
-    <section id="artista" class="artist chapter artist-profile" aria-labelledby="artist-title">
-    <div class="artist-profile-layout">
-      <figure class="artist-portrait"><img src="assets/pedro-740.webp" alt="Retrato de Pedro Zenith" loading="lazy" width="700" height="845"><figcaption>Pedro Zenith <span>Brasília, DF</span></figcaption></figure>
-      <div class="artist-profile-copy"><h2 id="artist-title">Sobre <br>Pedro</h2><p>Sou Pedro Zenith. Tatuo há 8 anos e atendo em Brasília. Meu trabalho reúne lettering, ornamentação dark e grandes áreas de preto.</p><p>Gosto de construir cada composição a partir do corpo e da intenção de quem vai receber a tatuagem. Também levo meu desenho para roupas, quadros, bandeiras e grafite.</p><blockquote>“Ainda tenho um universo pra aprender.”<cite>Pedro Zenith</cite></blockquote><a class="flow-link" href="https://www.instagram.com/pedro_zenith/" target="_blank" rel="noopener noreferrer">Acompanhar Pedro no Instagram</a></div>
-      <figure class="artist-session"><img src="assets/a11-pedro-tatuando.webp" alt="Pedro Zenith trabalhando durante uma sessão de tatuagem" loading="lazy"><figcaption>Pedro durante uma sessão</figcaption></figure>
+<main>
+  <section id="inicio" class="abertura" data-capitulo aria-labelledby="titulo-inicio">
+    <div class="poster" role="img" aria-label="Pedro Zenith olhando para trás, com a assinatura Zenith pintada acima dele">
+      <picture><source media="(max-width:600px)" srcset="assets/hero-media.webp"><img class="poster-fundo" src="assets/hero-larga.webp" alt="" width="2720" height="1576" fetchpriority="high"></picture>
+    </div>
+    <h1 id="titulo-inicio"><span class="corte"><span>A pele é</span></span> <span class="corte"><span>território.</span></span></h1>
+    <div class="poster poster-frente" aria-hidden="true"><img src="assets/hero-pedro.webp" alt="" width="1480" height="1970"></div>
+    <div class="abertura-texto">
+      <p>Tatuagem autoral em Brasília. Desenhos pensados para acompanhar o seu corpo.</p>
+      <a class="acao" href="#obras">Ver tatuagens</a>
     </div>
   </section>
 
-    <section id="workshop" class="workshop chapter workshop-compact" aria-labelledby="workshop-title"><details class="workshop-disclosure"><summary><h2 id="workshop-title">Você é tatuador?</h2><span>Conheça o workshop</span><i aria-hidden="true"></i></summary><div class="workshop-details"><div class="workshop-summary"><p>Para tatuadores e estudantes que querem aprofundar desenho autoral, composição e encaixe no corpo.</p></div><div class="workshop-interest"><a class="action action-light" href="https://docs.google.com/forms/d/e/1FAIpQLScC5alE8wHc1VjwMiI8sYGK13qdyu8z2nv-hOgRc2A6LUnBTg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer"><span>Ver formulário de interesse</span><i aria-hidden="true"></i></a><p>Pedro compartilha as informações do encontro pelo WhatsApp após o registro de interesse.</p></div></div></details></section>
-
-    <section id="contato" class="contact chapter motion-zone ink-sequence__chapter ink-sequence__chapter--end" aria-labelledby="contact-title">
-
-      <div class="ink-sequence__viewport"><div class="contact-copy ink-sequence__copy">
-
-        <h2 id="contact-title" >Sua próxima marca</h2>
-        <p>Envie sua ideia, a região do corpo e o tamanho aproximado. A conversa começa pelo WhatsApp.</p>
-        <a class="action action-accent" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer"><span>Chamar Pedro no WhatsApp</span><i aria-hidden="true"></i></a>
-        <a class="phone" href="https://wa.me/5561981110353" target="_blank" rel="noopener noreferrer">61 98111 0353</a>
-      </div>
-        <figure class="ink-sequence__tile" aria-hidden="true"></figure>
-      </div>
-    </section>
+  <section class="manifesto" data-cena data-capitulo id="zenith" aria-label="Pedro Zenith">
+    <div class="preso">
+      <i class="alvo alvo-z" data-letra="0" aria-hidden="true"></i>
+      <p class="frase">
+        <span data-desliza="-34">O desenho</span>
+        <span data-desliza="30">acompanha</span>
+        <span data-desliza="-26">o corpo.</span>
+      </p>
+      <p class="manifesto-nota">Lettering, ornamentação dark e grandes áreas de preto, construídos a partir da anatomia de quem recebe.</p>
     </div>
-  </main>
+  </section>
 
-  <a class="whatsapp-persistent" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer" aria-label="Conversar com Pedro no WhatsApp, abre em nova aba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a9 9 0 0 1-13.4 7.8L3 20.5l1.2-4.1a9 9 0 1 1 16.3-4.9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 6.8 1.4 2.8-1.1 1.1c.9 1.9 2.2 3.2 4.2 4.1l1.1-1.2 2.9 1.4c-.3 1.6-1.4 2-2.6 1.7-4.5-1.1-7.5-4.1-8.1-7.4-.2-1.2.4-2.2 2.2-2.5Z" fill="currentColor"/></svg><span><strong>Falar com Pedro</strong><small>WhatsApp</small></span></a>
+  <section id="obras" data-capitulo aria-labelledby="titulo-obras">
+    <div class="capitular" data-cena>
+      <div class="preso">
+        <h2 id="titulo-obras" data-entra><span class="so-leitor">Em pele</span><span class="linha" aria-hidden="true"><i class="inicial e"><i class="alvo" data-letra="1" data-giro="-.08"></i></i><span class="resto"><span>m pele</span></span></span></h2>
+        <p class="capitular-nota">Tatuagens de Pedro. <span class="com-mouse">Passe a lente para ver o traço de perto. Clique para abrir a foto inteira.</span><span class="com-toque">Toque para abrir a foto inteira.</span></p>
+      </div>
+    </div>
+    <div class="galeria">
+      <figure class="obra" data-entra><button type="button"><span class="moldura"><img data-paralaxe="-7" src="assets/a13-braco.webp" alt="Composição no braço" loading="lazy" width="1240" height="1518"></span></button><figcaption>Composição no braço</figcaption></figure>
+      <figure class="obra" data-entra><button type="button"><span class="moldura"><img data-paralaxe="-7" src="assets/a09-costas.webp" alt="Ornamental nas costas" loading="lazy" width="1235" height="1600"></span></button><figcaption>Ornamental nas costas</figcaption></figure>
+      <figure class="obra" data-entra><button type="button"><span class="moldura"><img data-paralaxe="-7" src="assets/a14-mao.webp" alt="Preto e vermelho na mão" loading="lazy" width="1240" height="1490"></span></button><figcaption>Preto e vermelho na mão</figcaption></figure>
+      <figure class="obra" data-entra><button type="button"><span class="moldura"><img data-paralaxe="-7" src="assets/a16-pescoco.webp" alt="Ornamental no pescoço" loading="lazy" width="1240" height="1520"></span></button><figcaption>Ornamental no pescoço</figcaption></figure>
+      <figure class="filme" data-entra><span class="moldura"><video muted loop playsinline preload="none" poster="assets/zenith-process-poster.jpg" aria-label="Registro em vídeo de tatuagens de Pedro Zenith" disablepictureinpicture><source src="assets/zenith-process.mp4" type="video/mp4"></video></span></figure>
+      <figure class="obra" data-entra><button type="button"><span class="moldura"><img data-paralaxe="-7" src="assets/a08-lettering-perna.webp" alt="Dark lettering na panturrilha" loading="lazy" width="903" height="1600"></span></button><figcaption>Dark lettering na panturrilha</figcaption></figure>
+      <figure class="obra" data-entra><button type="button"><span class="moldura"><img data-paralaxe="-7" src="assets/original-head-profile.webp" alt="Composição na cabeça e no pescoço" loading="lazy" width="426" height="720"></span></button><figcaption>Composição na cabeça e no pescoço</figcaption></figure>
+      <figure class="obra" data-entra><button type="button"><span class="moldura"><img data-paralaxe="-7" src="assets/original-nape.webp" alt="Composição geométrica na nuca" loading="lazy" width="426" height="720"></span></button><figcaption>Composição geométrica na nuca</figcaption></figure>
+      <figure class="obra" data-entra><button type="button"><span class="moldura"><img data-paralaxe="-7" src="assets/braco-740.webp" alt="Traço e espaço negativo" loading="lazy" width="740" height="902"></span></button><figcaption>Traço e espaço negativo</figcaption></figure>
+    </div>
+  </section>
 
-  <footer><span>Pedro Zenith</span><span>Brasília, DF</span><a href="https://www.instagram.com/pedro_zenith/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#cuidados" data-care-open>Cuidados com a tatuagem</a><a href="#workshop">Workshop para tatuadores</a><a href="#inicio">Voltar ao início</a></footer>
+  <section id="tecnicas" data-capitulo aria-labelledby="titulo-tecnicas">
+    <div class="capitular" data-cena>
+      <div class="preso">
+        <h2 id="titulo-tecnicas" data-entra><span class="so-leitor">No traço</span><span class="linha" aria-hidden="true"><i class="inicial n"><i class="alvo" data-letra="2" data-giro=".08"></i></i><span class="resto"><span>o traço</span></span></span></h2>
+        <p class="capitular-nota">Cinco técnicas. Veja qual se aproxima da sua ideia e Pedro ajuda a definir o caminho.</p>
+      </div>
+    </div>
+    <div class="tecnicas-palco">
+      <div class="tecnicas-preso">
+        <article class="tecnica"><h3><button type="button" aria-expanded="false">Freehand</button></h3><figure><img src="assets/a21-freehand-braco.webp" alt="Esboço em vermelho desenhado diretamente sobre o braço" loading="lazy" width="740" height="1315"></figure><p>O esboço é desenhado diretamente na pele. Linha, escala e direção são ajustadas ao corpo antes de começar a tatuagem.</p></article>
+        <article class="tecnica"><h3><button type="button" aria-expanded="false">Dark lettering</button></h3><figure><img src="assets/lettering-740.webp" alt="Dark lettering tatuado no antebraço" loading="lazy" width="620" height="830"></figure><p>Letras ganham curvas, pontas e contraste. A escrita participa da composição e acompanha o ritmo do corpo.</p></article>
+        <article class="tecnica"><h3><button type="button" aria-expanded="false">Dark ornamental</button></h3><figure><img src="assets/original-neck-profile.webp" alt="Composição ornamental tatuada no pescoço" loading="lazy" width="426" height="720"></figure><p>Formas, curvas e espaços vazios constroem o desenho. O ornamento se organiza em relação à anatomia.</p></article>
+        <article class="tecnica"><h3><button type="button" aria-expanded="false">Blackout</button></h3><figure><img src="assets/blackout-740.webp" alt="Tatuagem com preenchimento preto" loading="lazy" width="400" height="735"></figure><p>Áreas de preto estruturam a peça e criam contraste. Podem ser o centro do projeto ou se integrar a outros elementos.</p></article>
+        <article class="tecnica"><h3><button type="button" aria-expanded="false">Coberturas</button></h3><figure><img src="assets/original-shoulder.webp" alt="Ornamental no ombro e no braço, imagem ilustrativa" loading="lazy" width="426" height="720"></figure><p>Uma tatuagem existente pode entrar numa nova composição. Pedro avalia a área e as possibilidades antes de definir a proposta. <small>Imagem ilustrativa.</small></p></article>
+      </div>
+    </div>
+  </section>
 
-  <dialog id="viewer" aria-labelledby="viewer-title">
-    <div class="viewer-head"><div><p>Obra ampliada</p><h2 id="viewer-title">Detalhe</h2></div><button type="button" class="viewer-close">Fechar <i aria-hidden="true"></i></button></div>
-    <div class="viewer-stage"><img alt=""></div>
-  </dialog>
-  <script src="site.js?v=4" defer></script>
-<script src="experience.js?v=25" defer></script><script src="v2-gallery.js?v=3" defer></script><script src="v2.js?v=11" defer></script><script src="content-upgrade.js?v=20" defer></script><script src="flow-upgrade.js?v=21" defer></script><script src="desktop-layout.js?v=24" defer></script><script src="ink-sequence.js?v=flow9" defer></script><dialog id="idea-dialog" aria-labelledby="idea-title"><button type="button" class="idea-close" aria-label="Fechar formulário">Fechar</button><h2 id="idea-title">Conte sua ideia</h2><p>Preencha o que já souber. Você poderá revisar a mensagem no WhatsApp antes de enviar.</p><form id="idea-form">
-<label>Em qual região do corpo?<input name="region" required maxlength="120" placeholder="Ex. antebraço direito" autocomplete="off"></label>
-<div class="idea-size"><label>Altura em cm<input name="height" type="number" min="1" max="250" step=".5" inputmode="decimal"></label><label>Largura em cm<input name="width" type="number" min="1" max="250" step=".5" inputmode="decimal"></label></div><p class="idea-hint">O tamanho é aproximado. Pode deixar em branco se precisar de ajuda.</p>
-<fieldset><legend>Qual visual chama sua atenção?</legend><div id="idea-styles"></div><label class="idea-undecided"><input type="radio" name="style" value="Ainda quero ajuda para escolher" checked>Ainda quero ajuda para escolher</label></fieldset>
-<label class="idea-check"><input type="checkbox" name="cover">Quero cobrir uma tatuagem existente</label>
-<label>Como você imagina a tatuagem?<textarea name="description" rows="3" maxlength="1500" placeholder="Conte sobre o desenho, as letras ou o significado"></textarea></label>
-<p class="idea-hint">Se tiver fotos de referência ou da tatuagem atual, você pode enviá-las na conversa.</p><button class="idea-submit" type="submit">Preparar mensagem no WhatsApp</button></form></dialog><script src="idea-form.js?v=1" defer></script></body>
+  <section id="processo" data-capitulo data-fundo="claro" aria-labelledby="titulo-processo">
+    <div class="capitular capitular-dupla" data-cena>
+      <div class="preso">
+        <h2 id="titulo-processo" data-entra><span class="so-leitor">Ideia primeiro</span><span class="linha" aria-hidden="true"><i class="inicial i"><i class="alvo" data-letra="3" data-giro=".06"></i></i><span class="resto"><span>deia</span></span></span><span class="resto recuo" aria-hidden="true"><span>primeiro</span></span></h2>
+        <p class="capitular-nota">Você pode começar a conversa com a ideia ainda em aberto. Da primeira mensagem à sessão, você participa das decisões.</p>
+      </div>
+    </div>
+    <div class="processo">
+        <ol>
+          <li data-entra><h3>Sua ideia</h3><p>Envie sua ideia ou a arte que escolheu, a região do corpo e o tamanho aproximado. Se tiver uma referência, diga o que chamou sua atenção no desenho.</p></li>
+          <li data-entra><h3>Orçamento e data</h3><p>Pedro avalia a proposta e conversa com você sobre valores, quantidade de sessões e datas disponíveis.</p></li>
+          <li data-entra><h3>Desenho e aprovação</h3><p>Antes de tatuar, vocês conferem o desenho, o tamanho e o encaixe no corpo.</p></li>
+          <li data-entra><h3>Sessão e cuidados</h3><p>Depois da sessão, Pedro orienta os cuidados com a pele. Projetos maiores podem continuar em outros encontros.</p></li>
+        </ol>
+        <div class="processo-fim">
+        <p class="aviso">Quer cobrir uma tatuagem? Inclua uma foto nítida da região inteira, em luz natural, para Pedro avaliar o espaço disponível.</p>
+        <a class="acao acao-cheia" data-ideia href="https://wa.me/5561981110353?text=Oi%2C%20Pedro!%20Quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Contar minha ideia ao Pedro</a>
+        </div>
+        <details id="cuidados" class="gaveta">
+          <summary>Cuidados com a tatuagem</summary>
+          <div class="gaveta-corpo"><div class="cuidados">
+            <p class="abre">Estas são as orientações de Pedro para depois da sessão. Confirme com ele quando retirar o curativo.</p>
+            <section><h4>Primeiros três dias</h4><p>Pedro orienta dar atenção especial à limpeza desde as primeiras horas. Após retirar o curativo conforme orientado, lave a tatuagem de três a quatro vezes ao dia com Protex Neutro. Deixe o creme para o final do terceiro dia.</p></section>
+            <section><h4>Banho e roupa de cama</h4><p>Na primeira semana, Pedro recomenda banhos frios e rápidos. Seque a região com papel toalha limpo, encostando de leve. Troque os lençóis após a sessão.</p></section>
+            <section><h4>Hidratação</h4><p>No final do terceiro dia, comece com uma camada fina de creme. As opções indicadas por Pedro são Cetaphil ou CeraVe. Ele sugere Nivea Milk como última opção.</p></section>
+            <section><h4>Sol, piscina e roupas</h4><p>Evite sol direto por pelo menos 15 dias e enquanto a pele cicatriza. Evite também piscina, mar e banhos de imersão, e prefira roupas que não grudem na região. Pedro orienta usar protetor solar na tatuagem a partir de 30 dias, desde que esteja completamente cicatrizada.</p></section>
+            <section><h4>Alimentação</h4><p>Pedro não proíbe alimentos. Sua orientação é moderar chocolate, bacon e outras comidas gordurosas, ovos e frutos do mar.</p></section>
+            <section><h4>Dúvidas durante a cicatrização</h4><p>Se perceber uma alteração incomum, <a href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20cuidados%20da%20tatuagem." target="_blank" rel="noopener noreferrer">fale com Pedro</a> para orientação.</p></section>
+            <section class="atencao"><h4>Quando buscar atendimento</h4><p>Vermelhidão que se espalha, dor crescente, pus ou febre precisam de avaliação médica. Procure atendimento prontamente e avise Pedro. Não espere apenas uma resposta pelo WhatsApp.</p></section>
+            <p class="fontes">Leitura de apoio: <a href="https://eadv.org/wp-content/uploads/2023/04/EADV-TATTOO-Tattoo-Aftercare.pdf" target="_blank" rel="noopener noreferrer">EADV</a> e <a href="https://www.aad.org/public/everyday-care/skin-care-basics/tattoos/tattoo-skin-reactions" target="_blank" rel="noopener noreferrer">American Academy of Dermatology</a>.</p>
+          </div></div>
+        </details>
+    </div>
+  </section>
+
+  <section id="artista" data-capitulo aria-labelledby="titulo-artista">
+    <div class="capitular capitular-dupla" data-cena>
+      <div class="preso">
+        <h2 id="titulo-artista" data-entra><span class="so-leitor">Tatuo há 8 anos</span><span class="linha" aria-hidden="true"><i class="inicial t"><i class="alvo" data-letra="4" data-giro="-.06"></i></i><span class="resto"><span>atuo há</span></span></span><span class="resto recuo" aria-hidden="true"><span>8 anos</span></span></h2>
+      </div>
+    </div>
+    <div class="artista">
+      <figure class="retrato" data-entra><span class="moldura"><img data-paralaxe="-8" src="assets/pedro-740.webp" alt="Retrato de Pedro Zenith" loading="lazy" width="700" height="845"></span></figure>
+      <div class="artista-texto">
+        <p>Sou Pedro Zenith e atendo em Brasília. Meu trabalho reúne lettering, ornamentação dark e grandes áreas de preto.</p>
+        <p>Gosto de construir cada composição a partir do corpo e da intenção de quem vai receber a tatuagem. Também levo meu desenho para roupas, quadros, bandeiras e grafite.</p>
+        <a class="acao" href="https://www.instagram.com/pedro_zenith/" target="_blank" rel="noopener noreferrer">Acompanhar no Instagram</a>
+      </div>
+      <figure class="sessao" data-entra><span class="moldura"><img data-paralaxe="-10" src="assets/a11-pedro-tatuando.webp" alt="Pedro Zenith trabalhando durante uma sessão de tatuagem" loading="lazy" width="1240" height="1466"></span></figure>
+      <blockquote data-entra><p>Ainda tenho um universo pra aprender.</p></blockquote>
+      <details id="workshop" class="gaveta">
+        <summary>Você é tatuador? Conheça o workshop</summary>
+        <div class="gaveta-corpo"><div class="workshop">
+          <p>Para tatuadores e estudantes que querem aprofundar desenho autoral, composição e encaixe no corpo.</p>
+          <p>Pedro compartilha as informações do encontro pelo WhatsApp após o registro de interesse.</p>
+          <a class="acao" href="https://docs.google.com/forms/d/e/1FAIpQLScC5alE8wHc1VjwMiI8sYGK13qdyu8z2nv-hOgRc2A6LUnBTg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Ver formulário de interesse</a>
+        </div></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="contato" data-capitulo aria-labelledby="titulo-contato">
+    <div class="capitular capitular-dupla capitular-fim" data-cena>
+      <div class="preso">
+        <h2 id="titulo-contato" data-entra><span class="so-leitor">Hora de marcar</span><span class="linha" aria-hidden="true"><i class="inicial h"><i class="alvo" data-letra="5" data-giro=".06"></i></i><span class="resto"><span>ora de</span></span></span><span class="resto recuo" aria-hidden="true"><span>marcar</span></span></h2>
+        <div class="fim-texto">
+          <p>Envie sua ideia, a região do corpo e o tamanho aproximado. A conversa começa pelo WhatsApp.</p>
+          <a class="acao acao-cheia" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer">Chamar Pedro no WhatsApp</a>
+          <a class="fone" href="https://wa.me/5561981110353" target="_blank" rel="noopener noreferrer">61 98111 0353</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="seis" role="img" aria-label="Zenith"><i class="inicial z" style="--i:0"><img src="assets/letra-z.webp?v=2" alt="" loading="lazy" width="560" height="560"></i><i class="inicial e" style="--i:1"><img src="assets/letra-e.webp?v=2" alt="" loading="lazy" width="560" height="560"></i><i class="inicial n" style="--i:2"><img src="assets/letra-n.webp?v=2" alt="" loading="lazy" width="560" height="560"></i><i class="inicial i" style="--i:3"><img src="assets/letra-i.webp?v=2" alt="" loading="lazy" width="560" height="560"></i><i class="inicial t" style="--i:4"><img src="assets/letra-t.webp?v=2" alt="" loading="lazy" width="560" height="560"></i><i class="inicial h" style="--i:5"><img src="assets/letra-h.webp?v=2" alt="" loading="lazy" width="560" height="560"></i></div>
+  <div class="rodape"><span>Pedro Zenith, Brasília, DF</span><a href="https://www.instagram.com/pedro_zenith/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#cuidados">Cuidados com a tatuagem</a><a href="#workshop">Workshop para tatuadores</a><a href="#inicio">Voltar ao início</a></div>
+</footer>
+
+<a class="zap" href="https://wa.me/5561981110353?text=Ol%C3%A1%2C%20Pedro!%20Quero%20conversar%20sobre%20uma%20tatuagem." target="_blank" rel="noopener noreferrer" aria-label="Falar com Pedro no WhatsApp, abre em nova aba"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a9 9 0 0 1-13.4 7.8L3 20.5l1.2-4.1a9 9 0 1 1 16.3-4.9Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 6.8 1.4 2.8-1.1 1.1c.9 1.9 2.2 3.2 4.2 4.1l1.1-1.2 2.9 1.4c-.3 1.6-1.4 2-2.6 1.7-4.5-1.1-7.5-4.1-8.1-7.4-.2-1.2.4-2.2 2.2-2.5Z" fill="currentColor"/></svg><span>Falar com Pedro</span></a>
+<div class="lente" aria-hidden="true"></div>
+<canvas class="risco" aria-hidden="true"></canvas>
+<button class="pular-intro" type="button">Pular</button>
+
+<dialog id="menu" aria-label="Menu">
+  <button type="button" data-fechar>Fechar</button>
+  <nav aria-label="Menu móvel"><a href="#obras">Tatuagens</a><a href="#tecnicas">Técnicas</a><a href="#processo">Como funciona</a><a href="#artista">Sobre Pedro</a><a href="#contato">Contato</a></nav>
+  <p><a href="#cuidados">Cuidados com a tatuagem</a><a href="#workshop">Workshop para tatuadores</a></p>
+</dialog>
+
+<dialog id="visor" aria-labelledby="visor-titulo">
+  <div class="visor-topo"><h2 id="visor-titulo">Tatuagem</h2><span class="visor-conta"></span><button type="button" data-fechar>Fechar</button></div>
+  <img src="data:," alt="">
+  <div class="visor-pe"><button type="button" data-antes>Anterior</button><button type="button" data-depois>Próxima</button></div>
+</dialog>
+
+<dialog id="ideia-janela" aria-labelledby="ideia-titulo">
+  <button type="button" data-fechar>Fechar</button>
+  <h2 id="ideia-titulo">Conte sua ideia</h2>
+  <p>Preencha o que já souber. Você poderá revisar a mensagem no WhatsApp antes de enviar.</p>
+  <form id="ideia-forma">
+    <label>Em qual região do corpo?<input name="region" required maxlength="120" placeholder="Ex. antebraço direito" autocomplete="off"></label>
+    <div class="medidas"><label>Altura em cm<input name="height" type="number" min="1" max="250" step=".5" inputmode="decimal"></label><label>Largura em cm<input name="width" type="number" min="1" max="250" step=".5" inputmode="decimal"></label></div>
+    <p class="dica">O tamanho é aproximado. Pode deixar em branco se precisar de ajuda.</p>
+    <fieldset><legend>Qual visual chama sua atenção?</legend><div id="ideia-estilos"></div><label class="linha"><input type="radio" name="style" value="Ainda quero ajuda para escolher" checked>Ainda quero ajuda para escolher</label></fieldset>
+    <label class="linha"><input type="checkbox" name="cover">Quero cobrir uma tatuagem existente</label>
+    <label>Como você imagina a tatuagem?<textarea name="description" rows="3" maxlength="1500" placeholder="Conte sobre o desenho, as letras ou o significado"></textarea></label>
+    <p class="dica">Se tiver fotos de referência ou da tatuagem atual, você pode enviá-las na conversa.</p>
+    <button class="acao acao-cheia" type="submit">Preparar mensagem no WhatsApp</button>
+  </form>
+</dialog>
+<script type="module" src="app.js?v=14"></script>
+</body>
 </html>
