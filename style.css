@@ -216,6 +216,23 @@ html:not(.com-metal) .alvo-z{filter:brightness(0) invert(.92);background-image:u
 .workshop{display:grid;grid-template-columns:repeat(2,minmax(0,34ch));gap:14px 44px}
 .workshop .acao{justify-self:start}
 
+/* loja: as peças ficam penduradas e balançam com a rolagem */
+#loja{padding:6vw var(--margem) 9vw}
+.loja-topo{display:flex;justify-content:space-between;align-items:end;gap:30px 6vw;flex-wrap:wrap}
+.loja-topo h2{position:relative;z-index:3;font-size:min(calc((100vw - 2*var(--margem))/5.75),36svh);white-space:nowrap}
+.loja-topo p{max-width:34ch;font-size:1.1em;line-height:1.42;padding-bottom:.4em}
+.pecas{--vento:0deg;display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(14px,2vw,36px);margin-top:6vw}
+.peca:nth-child(2){margin-top:8vw}.peca:nth-child(3){margin-top:2.5vw}.peca:nth-child(4){margin-top:10.5vw}
+.peca figure{aspect-ratio:.77;transform-origin:50% -30%;rotate:var(--vento);transition:rotate 1.1s cubic-bezier(.3,1.7,.5,1)}
+.peca:nth-child(even) figure{rotate:calc(var(--vento)*1.5);transition-duration:1.4s}
+.peca .moldura img{transition:scale 1.2s var(--chega)}
+.peca:hover .moldura img{scale:1.05}
+.peca h3{position:relative;z-index:4;font-size:clamp(40px,4.9vw,96px);line-height:.8;margin:.26em 0 .2em -.03em;white-space:nowrap}
+.peca .estado{color:var(--fraco)}.peca .estado::before{content:", "}
+.peca .acao{margin-top:14px;padding:13px 30px 13px 16px;background:var(--osso);color:#0b0a0a;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:clip-path .45s var(--chega),background-color .25s}
+.peca .acao:hover{background:var(--marca);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.peca .acao:focus-visible{clip-path:none}
+
 /* contato e inscrição */
 .capitular-fim{height:200svh}
 .capitular-fim h2{translate:0 -65%;font-size:min(calc((100vw - 2*var(--margem))/3.5),29svh)}
@@ -243,9 +260,9 @@ dialog [data-fechar],.visor-pe button{min-height:44px;padding:0 6px;font-weight:
 #menu[open]{display:flex}
 #menu [data-fechar]{align-self:flex-end}
 #menu nav{margin:auto 0;display:grid;gap:4px}
-#menu nav a{font:400 min(17vw,11.5svh,104px)/.95 Angel,serif;text-decoration:none;overflow:clip;padding:.1em 0 .2em;margin:-.1em 0 -.2em}
+#menu nav a{font:400 min(17vw,9.6svh,104px)/.95 Angel,serif;text-decoration:none;overflow:clip;padding:.1em 0 .2em;margin:-.1em 0 -.2em}
 #menu nav span{display:block;width:max-content}
-#menu nav a:nth-child(2){--i:1}#menu nav a:nth-child(3){--i:2}#menu nav a:nth-child(4){--i:3}#menu nav a:nth-child(5){--i:4}
+#menu nav a:nth-child(2){--i:1}#menu nav a:nth-child(3){--i:2}#menu nav a:nth-child(4){--i:3}#menu nav a:nth-child(5){--i:4}#menu nav a:nth-child(6){--i:5}
 /* a folha desce no ângulo da escrita e as palavras sobem atrás dela */
 #menu[open]{animation:folha .75s var(--corte) both}
 #menu[open] nav span{animation:sobe .85s var(--chega) calc(.3s + var(--i,0)*65ms) both}
@@ -260,7 +277,7 @@ dialog [data-fechar],.visor-pe button{min-height:44px;padding:0 6px;font-weight:
 @keyframes surge{from{opacity:0}to{opacity:1}}
 /* passagem entre capítulos: a folha cobre a tela e a letra fica onde o metal vai pousar */
 .passagem{display:none;position:fixed;inset:0;z-index:25;background:var(--prata);overflow:clip}
-.passagem i{position:absolute;background:center/contain no-repeat}
+.passagem i{position:absolute;background:center/contain no-repeat;color:#0b0a0a;font:400 1em/.86 Angel,serif;white-space:nowrap}
 section:focus,details:focus{outline:none}
 #menu p{display:grid;gap:12px}
 #visor{width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0a0a}
@@ -328,6 +345,14 @@ section:focus,details:focus{outline:none}
   .sessao{grid-column:2/-1;margin-top:70px!important}
   .artista blockquote{margin:-9vw 0 90px}.artista blockquote p{font-size:23vw}
   .workshop{grid-template-columns:1fr}
+  #loja{padding:22vw var(--margem) 18vw}
+  .loja-topo h2{font-size:calc((100vw - 2*var(--margem))/4.7)}
+  .pecas{grid-template-columns:repeat(2,1fr);gap:54px 14px;margin-top:44px}
+  .peca:nth-child(n){margin-top:0}.peca:nth-child(even){margin-top:58px;margin-bottom:-58px}
+  .pecas{padding-bottom:58px}
+  .peca h3{font-size:min(11vw,96px)}
+  .peca .acao{padding:13px 22px 13px 12px;font-size:16px}
+  .peca .estado{display:block}.peca .estado::before{content:none}
   .fim-texto{padding-right:76px;gap:14px 26px;bottom:26px}
   .capitular-fim h2{top:calc(50% - 60px)}
   .acao-cheia{padding:18px 40px 18px 22px}
@@ -346,6 +371,7 @@ section:focus,details:focus{outline:none}
   .abertura h1 .corte:last-child{padding-left:.06em}
   .abertura-texto{bottom:14px}
   .preso{min-height:0}
+  #menu p{display:flex;gap:26px}#menu{padding-bottom:14px}
   .capitular-fim h2{top:50%;translate:0 -66%;font-size:26svh}
   #titulo-processo{font-size:25svh;translate:0 -68%}
   .capitular:not(.capitular-fim) .preso{height:100svh;min-height:0}.capitular:not(.capitular-fim){height:140svh}
@@ -361,6 +387,7 @@ section:focus,details:focus{outline:none}
 }
 /* sem JavaScript: tudo visível e em fluxo */
 .no-js .rubrica,.no-js .lente{display:none}
+.no-js .peca:nth-child(n){margin-top:0}
 .no-js .galeria figcaption{position:static;padding:8px 14px 0;background:none}.no-js .galeria figure{aspect-ratio:auto}.no-js .obra button{aspect-ratio:.77;height:auto}
 .no-js .manifesto,.no-js .capitular{height:100svh}
 .no-js .tecnicas-palco{height:auto}

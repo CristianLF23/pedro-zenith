@@ -152,8 +152,8 @@ async function ligarObjeto() {
   }
   // depois de um salto pelo menu, a letra já está pousada no capítulo
   encaixar = () => {
-    const n = escolher();
-    if (!n) return;
+    // onde não há letra, como na loja, vale a última letra já passada
+    const n = escolher() || alvos.filter(a => a.getBoundingClientRect().top < innerHeight * .5).pop() || alvos[0];
     alvo = n; e.a = e.b = +n.dataset.letra; e.passagem = 0; e.t = 0; impulso = 0; velho = scrollY;
     desvio.x = desvio.y = desvio.s = 0; e.ry = +(n.dataset.giro || 0); e.rx = e.rz = 0; e.frase = e.a === 0 ? 1 : 0;
     e.tinta = raiz.classList.contains('claro') ? 1 : 0;
@@ -220,6 +220,20 @@ const filme = $('.filme video');
 if (filme && !calmo.matches) new IntersectionObserver(([x]) => {
   if (x.isIntersecting) filme.play().catch(() => {}); else filme.pause();
 }, {threshold: .15}).observe(filme);
+
+/* ---------- loja: o vento da rolagem balança as peças ---------- */
+const pecas = $('.pecas');
+if (!calmo.matches) {
+  let y = scrollY, solta = 0;
+  addEventListener('scroll', () => {
+    const d = scrollY - y; y = scrollY;
+    const r = pecas.getBoundingClientRect();
+    if (r.top > innerHeight || r.bottom < 0) return;
+    pecas.style.setProperty('--vento', (limite(d / 50, -1, 1) * 2.4).toFixed(2) + 'deg');
+    clearTimeout(solta);
+    solta = setTimeout(() => pecas.style.setProperty('--vento', '0deg'), 110);
+  }, {passive: true});
+}
 
 /* ---------- lente sobre as fotografias ---------- */
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -291,13 +305,23 @@ async function atravessar(hash) {
     const r = alvo.getBoundingClientRect(), p = alvo.closest('.preso').getBoundingClientRect();
     x = r.left + r.width / 2; y = r.top - p.top + r.height / 2; lado = r.height; letra = 'zenith'[alvo.dataset.letra];
   }
+  const titulo = destino.hasAttribute('data-titulo') && $('h2', destino);
+  letraFolha.textContent = '';
+  letraFolha.style.fontSize = '';
   Object.assign(letraFolha.style, {left: x - lado / 2 + 'px', top: y - lado / 2 + 'px', width: lado + 'px', height: lado + 'px', backgroundImage: `url(assets/letra-${letra}.webp?v=2)`});
+  if (titulo) {
+    // sem letra de metal: a folha escreve o próprio título no lugar dele
+    const r = titulo.getBoundingClientRect(), s = destino.getBoundingClientRect();
+    titulo.classList.add('visto');
+    letraFolha.textContent = titulo.textContent;
+    Object.assign(letraFolha.style, {left: r.left + 'px', top: r.top - s.top + 'px', width: r.width + 'px', height: r.height + 'px', backgroundImage: 'none', fontSize: getComputedStyle(titulo).fontSize});
+  }
   try {
     (noMenu ? menu : document.body).append(folha);
     folha.style.display = 'block';
     folha.style.background = noMenu ? 'none' : '';
     menu.classList.toggle('escolhido', noMenu);
-    const escreve = letraFolha.animate({clipPath: ['polygon(0 0,0 0,-60% 100%,-60% 100%)', 'polygon(0 0,160% 0,100% 100%,-60% 100%)']}, {duration: 480, delay: noMenu ? 180 : 200, easing: CORTE, fill: 'both'});
+    const escreve = letraFolha.animate({clipPath: ['polygon(0 -30%,0 -30%,-60% 130%,-60% 130%)', 'polygon(0 -30%,165% -30%,105% 130%,-60% 130%)']}, {duration: 480, delay: noMenu ? 180 : 200, easing: CORTE, fill: 'both'});
     if (!noMenu) await folha.animate({clipPath: ['polygon(0 145%,100% 100%,100% 145%,0 145%)', 'polygon(0 0,100% -45%,100% 145%,0 145%)']}, {duration: 540, easing: CORTE, fill: 'both'}).finished;
     await escreve.finished;
     folha.style.background = '';

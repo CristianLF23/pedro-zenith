@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/angel-wish.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/hero-larga.webp" as="image" media="(min-width:601px)">
 <link rel="preload" href="assets/hero-media.webp" as="image" media="(max-width:600px)">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <script>
 (d=>{d.classList.replace('no-js','js');
 // a introdução só toca no topo da página, sem âncora e sem pedido de menos movimento
@@ -28,6 +28,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.cl
     <a href="#tecnicas"><b aria-hidden="true">N</b>Técnicas</a>
     <a href="#processo"><b aria-hidden="true">I</b>Como funciona</a>
     <a href="#artista"><b aria-hidden="true">T</b>Sobre Pedro</a>
+    <a href="#loja">Loja</a>
     <a href="#contato"><b aria-hidden="true">H</b>Contato</a>
   </nav>
   <button class="abre-menu" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button>
@@ -156,6 +157,22 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.cl
     </div>
   </section>
 
+  <!-- Loja. Não tem letra de metal: o Z E N I T H segue de "Tatuo há" direto para "Hora de".
+       Peça disponível: tire o <span class="estado">, troque o texto do botão para "Comprar pelo WhatsApp"
+       e a mensagem do link para "Oi, Pedro! Quero comprar ...". -->
+  <section id="loja" data-capitulo data-titulo aria-labelledby="titulo-loja">
+    <div class="loja-topo">
+      <h2 id="titulo-loja" data-entra><span class="resto"><span>Fora da pele</span></span></h2>
+      <p>O desenho de Pedro em camisetas e bandeiras. O pedido é feito direto com ele, pelo WhatsApp.</p>
+    </div>
+    <div class="pecas">
+      <article class="peca"><figure data-entra><span class="moldura"><img src="assets/loja-tita.webp" alt="Pedro de costas com a camiseta Titã, estampa ornamental clara sobre preto" loading="lazy" width="559" height="731"></span></figure><h3>Titã</h3><p>Camiseta oversize<span class="estado">Esgotada</span></p><a class="acao" href="https://wa.me/5561981110353?text=Oi%2C%20Pedro!%20Vi%20no%20site%20a%20camiseta%20oversize%20Tit%C3%A3%2C%20que%20est%C3%A1%20esgotada.%20Quero%20comprar%20quando%20voltar." target="_blank" rel="noopener noreferrer" aria-label="Quero Titã quando voltar, abre o WhatsApp">Quero quando voltar</a></article>
+      <article class="peca"><figure data-entra><span class="moldura"><img src="assets/loja-urban-night.webp" alt="Bandeira Urban Night, figura flutuando sobre uma cidade à noite" loading="lazy" width="900" height="1164"></span></figure><h3>Urban Night</h3><p>Bandeira<span class="estado">Esgotada</span></p><a class="acao" href="https://wa.me/5561981110353?text=Oi%2C%20Pedro!%20Vi%20no%20site%20a%20bandeira%20Urban%20Night%2C%20que%20est%C3%A1%20esgotada.%20Quero%20comprar%20quando%20voltar." target="_blank" rel="noopener noreferrer" aria-label="Quero Urban Night quando voltar, abre o WhatsApp">Quero quando voltar</a></article>
+      <article class="peca"><figure data-entra><span class="moldura"><img src="assets/loja-saturno.webp" alt="Camiseta Saturno preta, estampa branca com disco e raios" loading="lazy" width="359" height="466"></span></figure><h3>Saturno</h3><p>Camiseta oversize<span class="estado">Esgotada</span></p><a class="acao" href="https://wa.me/5561981110353?text=Oi%2C%20Pedro!%20Vi%20no%20site%20a%20camiseta%20oversize%20Saturno%2C%20que%20est%C3%A1%20esgotada.%20Quero%20comprar%20quando%20voltar." target="_blank" rel="noopener noreferrer" aria-label="Quero Saturno quando voltar, abre o WhatsApp">Quero quando voltar</a></article>
+      <article class="peca"><figure data-entra><span class="moldura"><img src="assets/loja-moonlight.webp" alt="Bandeira Moonlight, figura azul diante de uma lua laranja" loading="lazy" width="739" height="959"></span></figure><h3>Moonlight</h3><p>Bandeira<span class="estado">Esgotada</span></p><a class="acao" href="https://wa.me/5561981110353?text=Oi%2C%20Pedro!%20Vi%20no%20site%20a%20bandeira%20Moonlight%2C%20que%20est%C3%A1%20esgotada.%20Quero%20comprar%20quando%20voltar." target="_blank" rel="noopener noreferrer" aria-label="Quero Moonlight quando voltar, abre o WhatsApp">Quero quando voltar</a></article>
+    </div>
+  </section>
+
   <section id="contato" data-capitulo aria-labelledby="titulo-contato">
     <div class="capitular capitular-dupla capitular-fim" data-cena>
       <div class="preso">
@@ -183,7 +200,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.cl
 
 <dialog id="menu" aria-label="Menu">
   <button type="button" data-fechar>Fechar</button>
-  <nav aria-label="Menu móvel"><a href="#obras"><span>Tatuagens</span></a><a href="#tecnicas"><span>Técnicas</span></a><a href="#processo"><span>Como funciona</span></a><a href="#artista"><span>Sobre Pedro</span></a><a href="#contato"><span>Contato</span></a></nav>
+  <nav aria-label="Menu móvel"><a href="#obras"><span>Tatuagens</span></a><a href="#tecnicas"><span>Técnicas</span></a><a href="#processo"><span>Como funciona</span></a><a href="#artista"><span>Sobre Pedro</span></a><a href="#loja"><span>Loja</span></a><a href="#contato"><span>Contato</span></a></nav>
   <p><a href="#cuidados">Cuidados com a tatuagem</a><a href="#workshop">Workshop para tatuadores</a></p>
 </dialog>
 
@@ -208,6 +225,6 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.cl
     <button class="acao acao-cheia" type="submit">Preparar mensagem no WhatsApp</button>
   </form>
 </dialog>
-<script type="module" src="app.js?v=15"></script>
+<script type="module" src="app.js?v=16"></script>
 </body>
 </html>
